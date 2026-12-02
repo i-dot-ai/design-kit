@@ -2,6 +2,8 @@
 
 .iai-avatar {
     @include govuk-typography-common;
+    box-sizing: border-box;
+    border: none;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -11,8 +13,9 @@
     background-color: govuk-functional-colour("brand");
     color: govuk-functional-colour("inverse-text");
     font-size: 1rem;
-    font-weight: bold;
+    text-decoration: none;
     text-transform: uppercase;
+    font-weight: bold;
 }
 
 .iai-avatar svg {
@@ -58,6 +61,13 @@
     color: govuk-functional-colour("brand");
 }
 
+.iai-avatar-group--inverse .iai-avatar--more,
+.iai-avatar--more {
+    background-color: govuk-functional-colour("surface-background");
+    color: govuk-functional-colour("text");
+    border: 1px solid govuk-functional-colour("border");
+}
+
 .iai-avatar-group--inverse .govuk-body,
 .iai-avatar-group--inverse .govuk-body-s,
 .iai-avatar-group--inverse .govuk-body-l,
@@ -67,4 +77,20 @@
 .iai-avatar-group--inverse .govuk-heading-xl {
     color: govuk-functional-colour("inverse-text");
 
+}
+
+.iai-avatar:focus-visible {
+    background-color: govuk-functional-colour("focus");
+    color: govuk-functional-colour("text");
+}
+
+button.iai-avatar:hover:not(:focus-visible),
+a.iai-avatar:hover:not(:focus-visible) {
+    background-color: color-mix(in srgb, govuk-functional-colour("brand") 80%, black);
+    cursor: pointer;
+}
+
+button.iai-avatar--inverse:hover:not(:focus-visible),
+a.iai-avatar--inverse:hover:not(:focus-visible) {
+    background-color: govuk-colour("black", $variant: "tint-95");
 }

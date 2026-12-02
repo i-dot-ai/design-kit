@@ -1,7 +1,8 @@
 import type { ComponentPropsWithoutRef, ReactNode } from 'react';
 
-type AvatarProps = ComponentPropsWithoutRef<'span'> & {
+type AvatarProps = ComponentPropsWithoutRef<'span'> & ComponentPropsWithoutRef<'a'> & ComponentPropsWithoutRef<'button'> & {
     fullName?: string;
+    announceFullName?: boolean;
     size?: "small" | "large";
     inverse?: boolean;
     class?: string;
@@ -35,12 +36,17 @@ const FallbackIcon = () => (
     </svg>
 );
 
-export default function Avatar({ fullName, size, inverse, class: className, children, ...rest }: AvatarProps) {
+export default function Avatar({ fullName, announceFullName = false, size, inverse, class: className, children, ...rest }: AvatarProps) {
     const classes = ["iai-avatar", size ? `iai-avatar--${size}` : "", inverse ? "iai-avatar--inverse" : "", className ?? ""].filter(Boolean).join(" ");
+    const name = fullName?.trim();
+    const content = children ?? (!name ? <FallbackIcon /> : announceFullName ? (
+        <>
+            <span aria-hidden="true">{initials(name)}</span>
+            <span className="govuk-visually-hidden">{name}</span>
+        </>
+    ) : initials(name));
 
-    return (
-        <span className={classes} {...rest}>
-            {children ?? (fullName?.trim() ? initials(fullName) : <FallbackIcon />)}
-        </span>
-    );
+    if (rest.href) return <a className={classes} {...rest}>{content}</a>;
+    if (rest.onClick) return <button type="button" className={classes} {...rest}>{content}</button>;
+    return <span className={classes} {...rest}>{content}</span>;
 }

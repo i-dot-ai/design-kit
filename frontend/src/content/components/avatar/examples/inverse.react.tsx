@@ -8,7 +8,7 @@ export default function Example() {
         <p className="govuk-body">Anthony Joshua</p>
       </AvatarGroup>
       <br />
-      <Avatar fullName="Anthony Joshua" inverse />
+      <Avatar inverse fullName="Anthony Joshua" announceFullName />
     </div>
   );
 }

@@ -3,7 +3,7 @@
 </script>
 
 <AvatarGroup>
-  <Avatar size="small" fullName="Anthony Joshua" />
-  <Avatar fullName="Anthony Joshua" />
-  <Avatar size="large" fullName="Anthony Joshua" />
+  <Avatar size="small" fullName="Anthony Joshua" announceFullName />
+  <Avatar fullName="Anthony Joshua" announceFullName />
+  <Avatar size="large" fullName="Anthony Joshua" announceFullName />
 </AvatarGroup>

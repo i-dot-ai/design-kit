@@ -3,8 +3,9 @@
 import { splitProps } from "solid-js";
 import type { JSX } from "solid-js";
 
-type AvatarProps = JSX.IntrinsicElements['span'] & {
+type AvatarProps = JSX.IntrinsicElements['span'] & JSX.IntrinsicElements['a'] & JSX.IntrinsicElements['button'] & {
     fullName?: string;
+    announceFullName?: boolean;
     size?: "small" | "large";
     inverse?: boolean;
 };
@@ -38,13 +39,35 @@ const FallbackIcon = () => (
 );
 
 export default function Avatar(props: AvatarProps) {
-    const [local, rest] = splitProps(props, ["fullName", "size", "inverse", "class", "children"]);
+    const [local, rest] = splitProps(props, ["fullName", "announceFullName", "size", "inverse", "class", "children"]);
     const classes = () =>
         ["iai-avatar", local.size ? `iai-avatar--${local.size}` : "", local.inverse ? "iai-avatar--inverse" : "", local.class ?? ""].filter(Boolean).join(" ");
+    const content = () => {
+        const name = local.fullName?.trim();
+        if (local.children) return local.children;
+        if (!name) return <FallbackIcon />;
+        if (!local.announceFullName) return initials(name);
+        return (
+            <>
+                <span aria-hidden="true">{initials(name)}</span>
+                <span class="govuk-visually-hidden">{name}</span>
+            </>
+        );
+    };
 
     return (
-        <span class={classes()} {...rest}>
-            {local.children ?? (local.fullName?.trim() ? initials(local.fullName) : <FallbackIcon />)}
-        </span>
+        rest.href ? (
+            <a class={classes()} {...rest}>
+                {content()}
+            </a>
+        ) : rest.onClick ? (
+            <button type="button" class={classes()} {...rest}>
+                {content()}
+            </button>
+        ) : (
+            <span class={classes()} {...rest}>
+                {content()}
+            </span>
+        )
     );
 }
