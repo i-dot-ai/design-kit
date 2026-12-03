@@ -9,7 +9,7 @@ overrides:
   "@types/react-dom": "19.3.0"
   "react": "19.3.0"
   "react-dom": "19.3.0"
-  "seroval@1": "1.8.2"
+  "seroval@1": "1.8.3"
   "seroval-plugins@1": "1.7.5"
   "@astrojs/markdown-satteri@0": "0.4.10"
 

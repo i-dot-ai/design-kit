@@ -9,7 +9,7 @@ overrides:
   '@types/react-dom': 19.3.0
   react: 19.3.0
   react-dom: 19.3.0
-  seroval@1: 1.8.2
+  seroval@1: 1.8.3
   seroval-plugins@1: 1.7.5
   '@astrojs/markdown-satteri@0': 0.4.10
 
@@ -3924,10 +3924,10 @@ packages:
     resolution: {integrity: sha512-Sa/CqIa3cg8WJ+xI1PDDbwArdgRvVvJxQT64pF9Vjfqjp8LK/fACeHurASUaJmF1I/g+40RDBWTR+H0w8UyzWQ==}
     engines: {node: '>=20'}
     peerDependencies:
-      seroval: 1.8.2
+      seroval: 1.8.3
 
-  seroval@1.8.2:
-    resolution: {integrity: sha512-zmMxi/9MdLK1MKazLmIP6Rk39RuK0Xydd+QHeOYntS37olJeTjB3+nwVj4ce/ZWiZJeRhcO5htfxt0mUzQBscQ==}
+  seroval@1.8.3:
+    resolution: {integrity: sha512-9rx30nsFFRbzDx6Vdky87kv0S2/IGXhWwd8qH6V2O2/cdbtBNChE0qemRW+lFAN4uOPOgMbAw5cSsW/L6o9wIw==}
     engines: {node: '>=20'}
 
   server-destroy@1.0.1:
@@ -8512,11 +8512,11 @@ snapshots:
 
   sentry@0.45.0: {}
 
-  seroval-plugins@1.7.5(seroval@1.8.2):
+  seroval-plugins@1.7.5(seroval@1.8.3):
     dependencies:
-      seroval: 1.8.2
+      seroval: 1.8.3
 
-  seroval@1.8.2: {}
+  seroval@1.8.3: {}
 
   server-destroy@1.0.1: {}
 
@@ -8593,8 +8593,8 @@ snapshots:
   solid-js@1.9.17:
     dependencies:
       csstype: 3.2.3
-      seroval: 1.8.2
-      seroval-plugins: 1.7.5(seroval@1.8.2)
+      seroval: 1.8.3
+      seroval-plugins: 1.7.5(seroval@1.8.3)
 
   solid-refresh@0.6.3(solid-js@1.9.17)(supports-color@8.1.1):
     dependencies:
