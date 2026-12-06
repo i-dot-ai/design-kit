@@ -35,7 +35,7 @@
   "devDependencies": {
     "@i-dot-ai-npm/component-library-frontend": "workspace:*",
     "govuk-frontend": "^6.5.0",
-    "svelte": "^5.57.0",
+    "svelte": "^5.59.2",
     "svelte-check": "^4.7.6",
     "typescript": "^5.9.3"
   }
