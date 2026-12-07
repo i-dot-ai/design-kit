@@ -12,6 +12,7 @@ overrides:
   "seroval@1": "1.8.3"
   "seroval-plugins@1": "1.7.5"
   "@astrojs/markdown-satteri@0": "0.4.10"
+  "domutils@3": "4.1.0"
 
 allowBuilds:
   esbuild: true
