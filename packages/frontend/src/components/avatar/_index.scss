@@ -3,7 +3,7 @@
 .iai-avatar {
     @include govuk-typography-common;
     box-sizing: border-box;
-    border: none;
+    border: 1px solid govuk-functional-colour("inverse-text");
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -42,7 +42,10 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 8px;
+
+    .iai-avatar:not(:first-of-type) {
+        margin-left: -4px;
+    }
 
     .govuk-body,
     .govuk-body-s,
@@ -52,6 +55,7 @@
     .govuk-heading-l,
     .govuk-heading-xl {
         margin: 0;
+        padding-left: govuk-spacing(2);
     }
 }
 
