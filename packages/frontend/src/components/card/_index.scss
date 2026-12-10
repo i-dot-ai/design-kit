@@ -42,7 +42,7 @@
     color: govuk-colour("white");
 }
 
-.iai-card:hover {
+.iai-card:has(.iai-card__link):hover {
     background-color: govuk-colour("black");
 }
 
