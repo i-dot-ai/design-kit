@@ -1,7 +1,7 @@
-/** @jsxImportSource solid-js */
+/** @jsxImportSource @solidjs/web */
 
-import { splitProps } from "solid-js";
-import type { JSX } from "solid-js";
+import { omit } from "solid-js";
+import type { JSX } from "@solidjs/web";
 
 type NotificationBannerProps = JSX.IntrinsicElements['div'] & {
     success?: boolean;
@@ -10,16 +10,16 @@ type NotificationBannerProps = JSX.IntrinsicElements['div'] & {
 };
 
 export default function NotificationBanner(props: NotificationBannerProps) {
-    const [local, rest] = splitProps(props, ["success", "class", "children"]);
+    const rest = omit(props, "success", "class", "children");
 
     return (
-        local.success ? (
-            <div class={["govuk-notification-banner govuk-notification-banner--success", local.class ?? ""].filter(Boolean).join(" ")} role="alert" aria-labelledby="govuk-notification-banner-title" data-module="govuk-notification-banner" {...rest}>
-                {local.children ?? ""}
+        props.success ? (
+            <div class={["govuk-notification-banner govuk-notification-banner--success", props.class ?? ""].filter(Boolean).join(" ")} role="alert" aria-labelledby="govuk-notification-banner-title" data-module="govuk-notification-banner" {...rest}>
+                {props.children ?? ""}
             </div>
         ) : (
-            <div class={["govuk-notification-banner", local.class ?? ""].filter(Boolean).join(" ")} role="region" aria-labelledby="govuk-notification-banner-title" data-module="govuk-notification-banner" {...rest}>
-                {local.children ?? ""}
+            <div class={["govuk-notification-banner", props.class ?? ""].filter(Boolean).join(" ")} role="region" aria-labelledby="govuk-notification-banner-title" data-module="govuk-notification-banner" {...rest}>
+                {props.children ?? ""}
             </div>
         )
     );

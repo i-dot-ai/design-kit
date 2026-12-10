@@ -1,5 +1,5 @@
-/** @jsxImportSource solid-js */
-import type { JSX } from "solid-js";
+/** @jsxImportSource @solidjs/web */
+import type { JSX } from "@solidjs/web";
 
 // Re-authored value HTML per fixture + row index (see React version).
 

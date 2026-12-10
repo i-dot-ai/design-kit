@@ -1,5 +1,5 @@
-/** @jsxImportSource solid-js */
-import type { JSX } from "solid-js";
+/** @jsxImportSource @solidjs/web */
+import type { JSX } from "@solidjs/web";
 import { Details, DetailsSummary, DetailsText } from "@i-dot-ai-npm/component-library-solid";
 import type { DetailsData } from "../match-govuk-mappings.js";
 

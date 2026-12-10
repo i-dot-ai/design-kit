@@ -1,7 +1,7 @@
-/** @jsxImportSource solid-js */
+/** @jsxImportSource @solidjs/web */
 
-import { splitProps } from "solid-js";
-import type { JSX } from "solid-js";
+import { omit } from "solid-js";
+import type { JSX } from "@solidjs/web";
 
 type TableProps = JSX.IntrinsicElements['table'] & {
     smallTextUntilTablet?: boolean;
@@ -12,21 +12,21 @@ type TableProps = JSX.IntrinsicElements['table'] & {
 };
 
 export default function Table(props: TableProps) {
-    const [local, rest] = splitProps(props, ["smallTextUntilTablet", "subtle", "summary", "class", "children"]);
+    const rest = omit(props, "smallTextUntilTablet", "subtle", "summary", "class", "children");
     const classes = () =>
         [
             "govuk-table",
-            local.smallTextUntilTablet ? "govuk-table--small-text-until-tablet" : "",
-            local.subtle ? "govuk-table--subtle" : "",
-            local.summary ? "govuk-table--summary" : "",
-            local.class ?? "",
+            props.smallTextUntilTablet ? "govuk-table--small-text-until-tablet" : "",
+            props.subtle ? "govuk-table--subtle" : "",
+            props.summary ? "govuk-table--summary" : "",
+            props.class ?? "",
         ]
             .filter(Boolean)
             .join(" ");
 
     return (
         <table class={classes()} {...rest}>
-            {local.children ?? ""}
+            {props.children ?? ""}
         </table>
     );
 }

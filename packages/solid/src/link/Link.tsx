@@ -1,7 +1,7 @@
-/** @jsxImportSource solid-js */
+/** @jsxImportSource @solidjs/web */
 
-import { splitProps } from "solid-js";
-import type { JSX } from "solid-js";
+import { omit } from "solid-js";
+import type { JSX } from "@solidjs/web";
 
 type LinkProps = JSX.IntrinsicElements['a'] & {
     noUnderline?: boolean;
@@ -12,21 +12,21 @@ type LinkProps = JSX.IntrinsicElements['a'] & {
 };
 
 export default function Link(props: LinkProps) {
-    const [local, rest] = splitProps(props, ["noUnderline", "noVisitedState", "variant", "class", "children"]);
+    const rest = omit(props, "noUnderline", "noVisitedState", "variant", "class", "children");
     const classes = () =>
         [
             "govuk-link",
-            local.noUnderline ? "govuk-link--no-underline" : "",
-            local.noVisitedState ? "govuk-link--no-visited-state" : "",
-            (local.variant ? { "warning": "govuk-link--warning", "inverse": "govuk-link--inverse" }[local.variant] : ""),
-            local.class ?? "",
+            props.noUnderline ? "govuk-link--no-underline" : "",
+            props.noVisitedState ? "govuk-link--no-visited-state" : "",
+            (props.variant ? { "warning": "govuk-link--warning", "inverse": "govuk-link--inverse" }[props.variant] : ""),
+            props.class ?? "",
         ]
             .filter(Boolean)
             .join(" ");
 
     return (
         <a class={classes()} {...rest}>
-            {local.children ?? ""}
+            {props.children ?? ""}
         </a>
     );
 }

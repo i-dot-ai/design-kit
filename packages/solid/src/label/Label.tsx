@@ -1,7 +1,7 @@
-/** @jsxImportSource solid-js */
+/** @jsxImportSource @solidjs/web */
 
-import { splitProps } from "solid-js";
-import type { JSX } from "solid-js";
+import { omit } from "solid-js";
+import type { JSX } from "@solidjs/web";
 
 type LabelProps = JSX.IntrinsicElements['label'] & {
     size?: "small" | "medium" | "large" | "xl";
@@ -11,23 +11,23 @@ type LabelProps = JSX.IntrinsicElements['label'] & {
 };
 
 export default function Label(props: LabelProps) {
-    const [local, rest] = splitProps(props, ["size", "isPageHeading", "class", "children"]);
+    const rest = omit(props, "size", "isPageHeading", "class", "children");
     const classes = () =>
         [
             "govuk-label",
-            (local.size ? { "small": "govuk-label--s", "medium": "govuk-label--m", "large": "govuk-label--l", "xl": "govuk-label--xl" }[local.size] : ""),
-            local.class ?? "",
+            (props.size ? { "small": "govuk-label--s", "medium": "govuk-label--m", "large": "govuk-label--l", "xl": "govuk-label--xl" }[props.size] : ""),
+            props.class ?? "",
         ]
             .filter(Boolean)
             .join(" ");
 
     const label = (
         <label class={classes()} {...rest}>
-            {local.children ?? ""}
+            {props.children ?? ""}
         </label>
     );
 
-    return local.isPageHeading ? (
+    return props.isPageHeading ? (
         <h1 class="govuk-label-wrapper">{label}</h1>
     ) : (
         label

@@ -1,7 +1,7 @@
-/** @jsxImportSource solid-js */
+/** @jsxImportSource @solidjs/web */
 
-import { splitProps, Show } from "solid-js";
-import type { JSX } from "solid-js";
+import { Show, omit } from "solid-js";
+import type { JSX } from "@solidjs/web";
 
 type FeedbackProps = JSX.IntrinsicElements['div'] & {
     title?: string;
@@ -10,9 +10,9 @@ type FeedbackProps = JSX.IntrinsicElements['div'] & {
 };
 
 export default function Feedback(props: FeedbackProps) {
-    const [local, rest] = splitProps(props, ["title", "class", "children"]);
+    const rest = omit(props, "title", "class", "children");
     const classes = () =>
-        ["govuk-feedback govuk-width-container", local.class ?? ""]
+        ["govuk-feedback govuk-width-container", props.class ?? ""]
             .filter(Boolean)
             .join(" ");
 
@@ -20,9 +20,9 @@ export default function Feedback(props: FeedbackProps) {
         <div class={classes()} {...rest}>
             <div class="govuk-grid-row">
                 <div class="govuk-grid-column-two-thirds">
-                    <h2 class="govuk-feedback__title">{local.title}</h2>
-                    <Show when={local.children}>
-                        <div class="govuk-feedback__body">{local.children}</div>
+                    <h2 class="govuk-feedback__title">{props.title}</h2>
+                    <Show when={props.children}>
+                        <div class="govuk-feedback__body">{props.children}</div>
                     </Show>
                 </div>
             </div>

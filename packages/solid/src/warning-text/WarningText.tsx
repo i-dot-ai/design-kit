@@ -1,7 +1,7 @@
-/** @jsxImportSource solid-js */
+/** @jsxImportSource @solidjs/web */
 
-import { splitProps } from "solid-js";
-import type { JSX } from "solid-js";
+import { omit } from "solid-js";
+import type { JSX } from "@solidjs/web";
 
 type WarningTextProps = JSX.IntrinsicElements['div'] & {
     class?: string;
@@ -9,9 +9,9 @@ type WarningTextProps = JSX.IntrinsicElements['div'] & {
 };
 
 export default function WarningText(props: WarningTextProps) {
-    const [local, rest] = splitProps(props, ["class", "children"]);
+    const rest = omit(props, "class", "children");
     const classes = () =>
-        ["govuk-warning-text", local.class ?? ""].filter(Boolean).join(" ");
+        ["govuk-warning-text", props.class ?? ""].filter(Boolean).join(" ");
 
     return (
         <div class={classes()} {...rest}>
@@ -22,7 +22,7 @@ export default function WarningText(props: WarningTextProps) {
                 <span class="govuk-visually-hidden">
                     Warning
                 </span>
-                {local.children ?? ""}
+                {props.children ?? ""}
             </strong>
         </div>
     );

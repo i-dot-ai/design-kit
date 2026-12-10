@@ -1,7 +1,7 @@
-/** @jsxImportSource solid-js */
+/** @jsxImportSource @solidjs/web */
 
-import { splitProps, Show } from "solid-js";
-import type { JSX } from "solid-js";
+import { Show, omit } from "solid-js";
+import type { JSX } from "@solidjs/web";
 
 type FieldsetLegendProps = JSX.IntrinsicElements['legend'] & {
     size?: "small" | "medium" | "large" | "xl";
@@ -11,20 +11,20 @@ type FieldsetLegendProps = JSX.IntrinsicElements['legend'] & {
 };
 
 export default function FieldsetLegend(props: FieldsetLegendProps) {
-    const [local, rest] = splitProps(props, ["size", "isPageHeading", "class", "children"]);
+    const rest = omit(props, "size", "isPageHeading", "class", "children");
     const classes = () =>
         [
             "govuk-fieldset__legend",
-            (local.size ? { "small": "govuk-fieldset__legend--s", "medium": "govuk-fieldset__legend--m", "large": "govuk-fieldset__legend--l", "xl": "govuk-fieldset__legend--xl" }[local.size] : ""),
-            local.class ?? "",
+            (props.size ? { "small": "govuk-fieldset__legend--s", "medium": "govuk-fieldset__legend--m", "large": "govuk-fieldset__legend--l", "xl": "govuk-fieldset__legend--xl" }[props.size] : ""),
+            props.class ?? "",
         ]
             .filter(Boolean)
             .join(" ");
 
     return (
         <legend class={classes()} {...rest}>
-            <Show when={local.isPageHeading} fallback={local.children ?? ""}>
-                <h1 class="govuk-fieldset__heading">{local.children ?? ""}</h1>
+            <Show when={props.isPageHeading} fallback={props.children ?? ""}>
+                <h1 class="govuk-fieldset__heading">{props.children ?? ""}</h1>
             </Show>
         </legend>
     );

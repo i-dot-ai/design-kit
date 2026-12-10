@@ -1,7 +1,7 @@
-/** @jsxImportSource solid-js */
+/** @jsxImportSource @solidjs/web */
 
-import { splitProps } from "solid-js";
-import type { JSX } from "solid-js";
+import { omit } from "solid-js";
+import type { JSX } from "@solidjs/web";
 
 type ErrorMessageProps = JSX.IntrinsicElements['p'] & {
     visuallyHiddenText?: string;
@@ -10,17 +10,17 @@ type ErrorMessageProps = JSX.IntrinsicElements['p'] & {
 };
 
 export default function ErrorMessage(props: ErrorMessageProps) {
-    const [local, rest] = splitProps(props, ["visuallyHiddenText", "class", "children"]);
+    const rest = omit(props, "visuallyHiddenText", "class", "children");
     const classes = () =>
-        ["govuk-error-message", local.class ?? ""].filter(Boolean).join(" ");
-    const hiddenText = () => local.visuallyHiddenText ?? "Error";
+        ["govuk-error-message", props.class ?? ""].filter(Boolean).join(" ");
+    const hiddenText = () => props.visuallyHiddenText ?? "Error";
 
     return (
         <p class={classes()} {...rest}>
             {hiddenText() ? (
                 <span class="govuk-visually-hidden">{hiddenText()}:</span>
             ) : null}{" "}
-            {local.children ?? ""}
+            {props.children ?? ""}
         </p>
     );
 }

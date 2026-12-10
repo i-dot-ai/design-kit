@@ -1,7 +1,7 @@
-/** @jsxImportSource solid-js */
+/** @jsxImportSource @solidjs/web */
 
-import { splitProps } from "solid-js";
-import type { JSX } from "solid-js";
+import { omit } from "solid-js";
+import type { JSX } from "@solidjs/web";
 
 type InsetTextProps = JSX.IntrinsicElements['div'] & {
     class?: string;
@@ -9,13 +9,13 @@ type InsetTextProps = JSX.IntrinsicElements['div'] & {
 };
 
 export default function InsetText(props: InsetTextProps) {
-    const [local, rest] = splitProps(props, ["class", "children"]);
+    const rest = omit(props, "class", "children");
     const classes = () =>
-        ["govuk-inset-text", local.class ?? ""].filter(Boolean).join(" ");
+        ["govuk-inset-text", props.class ?? ""].filter(Boolean).join(" ");
 
     return (
         <div class={classes()} {...rest}>
-            {local.children ?? ""}
+            {props.children ?? ""}
         </div>
     );
 }

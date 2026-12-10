@@ -1,7 +1,7 @@
-/** @jsxImportSource solid-js */
+/** @jsxImportSource @solidjs/web */
 
-import { splitProps } from "solid-js";
-import type { JSX } from "solid-js";
+import { omit } from "solid-js";
+import type { JSX } from "@solidjs/web";
 
 type BackLinkProps = JSX.IntrinsicElements['a'] & {
     inverse?: boolean;
@@ -10,19 +10,19 @@ type BackLinkProps = JSX.IntrinsicElements['a'] & {
 };
 
 export default function BackLink(props: BackLinkProps) {
-    const [local, rest] = splitProps(props, ["inverse", "class", "children"]);
+    const rest = omit(props, "inverse", "class", "children");
     const classes = () =>
         [
             "govuk-back-link",
-            local.inverse ? "govuk-back-link--inverse" : "",
-            local.class ?? "",
+            props.inverse ? "govuk-back-link--inverse" : "",
+            props.class ?? "",
         ]
             .filter(Boolean)
             .join(" ");
 
     return (
         <a class={classes()} {...rest}>
-            {local.children ?? ""}
+            {props.children ?? ""}
         </a>
     );
 }

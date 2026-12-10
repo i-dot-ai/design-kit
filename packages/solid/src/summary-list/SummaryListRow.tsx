@@ -1,7 +1,7 @@
-/** @jsxImportSource solid-js */
+/** @jsxImportSource @solidjs/web */
 
-import { splitProps } from "solid-js";
-import type { JSX } from "solid-js";
+import { omit } from "solid-js";
+import type { JSX } from "@solidjs/web";
 
 type SummaryListRowProps = JSX.IntrinsicElements['div'] & {
     noActions?: boolean;
@@ -10,19 +10,19 @@ type SummaryListRowProps = JSX.IntrinsicElements['div'] & {
 };
 
 export default function SummaryListRow(props: SummaryListRowProps) {
-    const [local, rest] = splitProps(props, ["noActions", "class", "children"]);
+    const rest = omit(props, "noActions", "class", "children");
     const classes = () =>
         [
             "govuk-summary-list__row",
-            local.noActions ? "govuk-summary-list__row--no-actions" : "",
-            local.class ?? "",
+            props.noActions ? "govuk-summary-list__row--no-actions" : "",
+            props.class ?? "",
         ]
             .filter(Boolean)
             .join(" ");
 
     return (
         <div class={classes()} {...rest}>
-            {local.children ?? ""}
+            {props.children ?? ""}
         </div>
     );
 }

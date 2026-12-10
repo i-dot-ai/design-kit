@@ -1,7 +1,7 @@
-/** @jsxImportSource solid-js */
+/** @jsxImportSource @solidjs/web */
 
-import { splitProps } from "solid-js";
-import type { JSX } from "solid-js";
+import { omit } from "solid-js";
+import type { JSX } from "@solidjs/web";
 
 type SkipLinkProps = JSX.IntrinsicElements['a'] & {
     class?: string;
@@ -9,13 +9,13 @@ type SkipLinkProps = JSX.IntrinsicElements['a'] & {
 };
 
 export default function SkipLink(props: SkipLinkProps) {
-    const [local, rest] = splitProps(props, ["class", "children"]);
+    const rest = omit(props, "class", "children");
     const classes = () =>
-        ["govuk-skip-link", local.class ?? ""].filter(Boolean).join(" ");
+        ["govuk-skip-link", props.class ?? ""].filter(Boolean).join(" ");
 
     return (
         <a class={classes()} data-module="govuk-skip-link" {...rest}>
-            {local.children ?? ""}
+            {props.children ?? ""}
         </a>
     );
 }

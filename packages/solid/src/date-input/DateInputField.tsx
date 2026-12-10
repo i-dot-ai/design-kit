@@ -1,7 +1,7 @@
-/** @jsxImportSource solid-js */
+/** @jsxImportSource @solidjs/web */
 
-import { splitProps } from "solid-js";
-import type { JSX } from "solid-js";
+import { omit } from "solid-js";
+import type { JSX } from "@solidjs/web";
 
 type DateInputFieldProps = JSX.IntrinsicElements['input'] & {
     width?: 2 | 3 | 4;
@@ -9,12 +9,12 @@ type DateInputFieldProps = JSX.IntrinsicElements['input'] & {
 };
 
 export default function DateInputField(props: DateInputFieldProps) {
-    const [local, rest] = splitProps(props, ["width", "class"]);
+    const rest = omit(props, "width", "class");
     const classes = () =>
         [
             "govuk-input govuk-date-input__input",
-            (local.width ? { 2: "govuk-input--width-2", 3: "govuk-input--width-3", 4: "govuk-input--width-4" }[local.width] : ""),
-            local.class ?? "",
+            (props.width ? { 2: "govuk-input--width-2", 3: "govuk-input--width-3", 4: "govuk-input--width-4" }[props.width] : ""),
+            props.class ?? "",
         ]
             .filter(Boolean)
             .join(" ");

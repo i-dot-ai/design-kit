@@ -1,7 +1,7 @@
-/** @jsxImportSource solid-js */
+/** @jsxImportSource @solidjs/web */
 
-import { splitProps } from "solid-js";
-import type { JSX } from "solid-js";
+import { omit } from "solid-js";
+import type { JSX } from "@solidjs/web";
 
 type SummaryCardTitleWrapperProps = JSX.IntrinsicElements['div'] & {
     class?: string;
@@ -9,13 +9,13 @@ type SummaryCardTitleWrapperProps = JSX.IntrinsicElements['div'] & {
 };
 
 export default function SummaryCardTitleWrapper(props: SummaryCardTitleWrapperProps) {
-    const [local, rest] = splitProps(props, ["class", "children"]);
+    const rest = omit(props, "class", "children");
     const classes = () =>
-        ["govuk-summary-card__title-wrapper", local.class ?? ""].filter(Boolean).join(" ");
+        ["govuk-summary-card__title-wrapper", props.class ?? ""].filter(Boolean).join(" ");
 
     return (
         <div class={classes()} {...rest}>
-            {local.children ?? ""}
+            {props.children ?? ""}
         </div>
     );
 }

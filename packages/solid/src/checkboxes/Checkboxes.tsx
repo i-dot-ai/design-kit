@@ -1,7 +1,7 @@
-/** @jsxImportSource solid-js */
+/** @jsxImportSource @solidjs/web */
 
-import { splitProps } from "solid-js";
-import type { JSX } from "solid-js";
+import { omit } from "solid-js";
+import type { JSX } from "@solidjs/web";
 
 type CheckboxesProps = JSX.IntrinsicElements['div'] & {
     small?: boolean;
@@ -11,20 +11,20 @@ type CheckboxesProps = JSX.IntrinsicElements['div'] & {
 };
 
 export default function Checkboxes(props: CheckboxesProps) {
-    const [local, rest] = splitProps(props, ["small", "subtle", "class", "children"]);
+    const rest = omit(props, "small", "subtle", "class", "children");
     const classes = () =>
         [
             "govuk-checkboxes",
-            local.small ? "govuk-checkboxes--small" : "",
-            local.subtle ? "govuk-checkboxes--subtle" : "",
-            local.class ?? "",
+            props.small ? "govuk-checkboxes--small" : "",
+            props.subtle ? "govuk-checkboxes--subtle" : "",
+            props.class ?? "",
         ]
             .filter(Boolean)
             .join(" ");
 
     return (
         <div class={classes()} data-module="govuk-checkboxes" {...rest}>
-            {local.children ?? ""}
+            {props.children ?? ""}
         </div>
     );
 }

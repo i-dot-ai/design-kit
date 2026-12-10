@@ -1,7 +1,7 @@
-/** @jsxImportSource solid-js */
+/** @jsxImportSource @solidjs/web */
 
-import { splitProps } from "solid-js";
-import type { JSX } from "solid-js";
+import { omit } from "solid-js";
+import type { JSX } from "@solidjs/web";
 
 type PanelTitleProps = JSX.IntrinsicElements['h1'] & {
     class?: string;
@@ -9,13 +9,13 @@ type PanelTitleProps = JSX.IntrinsicElements['h1'] & {
 };
 
 export default function PanelTitle(props: PanelTitleProps) {
-    const [local, rest] = splitProps(props, ["class", "children"]);
+    const rest = omit(props, "class", "children");
     const classes = () =>
-        ["govuk-panel__title", local.class ?? ""].filter(Boolean).join(" ");
+        ["govuk-panel__title", props.class ?? ""].filter(Boolean).join(" ");
 
     return (
         <h1 class={classes()} {...rest}>
-            {local.children}
+            {props.children}
         </h1>
     );
 }

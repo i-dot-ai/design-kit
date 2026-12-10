@@ -1,7 +1,7 @@
-/** @jsxImportSource solid-js */
+/** @jsxImportSource @solidjs/web */
 
-import { splitProps } from "solid-js";
-import type { JSX } from "solid-js";
+import { omit } from "solid-js";
+import type { JSX } from "@solidjs/web";
 
 type NotificationBannerHeadingProps = JSX.IntrinsicElements['p'] & {
     class?: string;
@@ -9,13 +9,13 @@ type NotificationBannerHeadingProps = JSX.IntrinsicElements['p'] & {
 };
 
 export default function NotificationBannerHeading(props: NotificationBannerHeadingProps) {
-    const [local, rest] = splitProps(props, ["class", "children"]);
+    const rest = omit(props, "class", "children");
     const classes = () =>
-        ["govuk-notification-banner__heading", local.class ?? ""].filter(Boolean).join(" ");
+        ["govuk-notification-banner__heading", props.class ?? ""].filter(Boolean).join(" ");
 
     return (
         <p class={classes()} {...rest}>
-            {local.children ?? ""}
+            {props.children ?? ""}
         </p>
     );
 }

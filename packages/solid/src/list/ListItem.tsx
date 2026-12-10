@@ -1,7 +1,7 @@
-/** @jsxImportSource solid-js */
+/** @jsxImportSource @solidjs/web */
 
-import { splitProps } from "solid-js";
-import type { JSX } from "solid-js";
+import { omit } from "solid-js";
+import type { JSX } from "@solidjs/web";
 
 type ListItemProps = JSX.IntrinsicElements['li'] & {
     class?: string;
@@ -9,13 +9,13 @@ type ListItemProps = JSX.IntrinsicElements['li'] & {
 };
 
 export default function ListItem(props: ListItemProps) {
-    const [local, rest] = splitProps(props, ["class", "children"]);
+    const rest = omit(props, "class", "children");
     const classes = () =>
-        ["govuk-list-item", local.class ?? ""].filter(Boolean).join(" ");
+        ["govuk-list-item", props.class ?? ""].filter(Boolean).join(" ");
 
     return (
         <li class={classes()} {...rest}>
-            {local.children ?? ""}
+            {props.children ?? ""}
         </li>
     );
 }

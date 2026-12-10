@@ -1,7 +1,7 @@
-/** @jsxImportSource solid-js */
+/** @jsxImportSource @solidjs/web */
 
-import { splitProps } from "solid-js";
-import type { JSX } from "solid-js";
+import { omit } from "solid-js";
+import type { JSX } from "@solidjs/web";
 
 type PhaseBannerTextProps = JSX.IntrinsicElements['span'] & {
     class?: string;
@@ -9,13 +9,13 @@ type PhaseBannerTextProps = JSX.IntrinsicElements['span'] & {
 };
 
 export default function PhaseBannerText(props: PhaseBannerTextProps) {
-    const [local, rest] = splitProps(props, ["class", "children"]);
+    const rest = omit(props, "class", "children");
     const classes = () =>
-        ["govuk-phase-banner__text", local.class ?? ""].filter(Boolean).join(" ");
+        ["govuk-phase-banner__text", props.class ?? ""].filter(Boolean).join(" ");
 
     return (
         <span class={classes()} {...rest}>
-            {local.children ?? ""}
+            {props.children ?? ""}
         </span>
     );
 }

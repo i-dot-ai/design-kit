@@ -1,7 +1,7 @@
-/** @jsxImportSource solid-js */
+/** @jsxImportSource @solidjs/web */
 
-import { splitProps, Show } from "solid-js";
-import type { JSX } from "solid-js";
+import { Show, omit } from "solid-js";
+import type { JSX } from "@solidjs/web";
 
 type LanguageNavigationItemProps = JSX.IntrinsicElements['span'] & JSX.IntrinsicElements['a'] & {
     href?: string;
@@ -14,7 +14,7 @@ type LanguageNavigationItemProps = JSX.IntrinsicElements['span'] & JSX.Intrinsic
 };
 
 export default function LanguageNavigationItem(props: LanguageNavigationItemProps) {
-    const [local, rest] = splitProps(props, [
+    const rest = omit(props,
         "href",
         "current",
         "lang",
@@ -22,25 +22,25 @@ export default function LanguageNavigationItem(props: LanguageNavigationItemProp
         "hreflang",
         "languageDescriptionText",
         "children",
-    ]);
+    );
 
     return (
         <li class="govuk-language-navigation__list-item">
             <Show
-                when={local.current}
+                when={props.current}
                 fallback={
                     <a
                         class="govuk-language-navigation__link"
-                        href={local.href}
+                        href={props.href}
                         rel="alternate"
-                        lang={local.lang}
-                        hreflang={local.hreflang ?? local.lang}
-                        dir={local.dir}
+                        lang={props.lang}
+                        hreflang={props.hreflang ?? props.lang}
+                        dir={props.dir}
                         {...rest}
                     >
-                        {local.children}
-                        <Show when={local.languageDescriptionText}>
-                            <span class="govuk-visually-hidden"> {local.languageDescriptionText}</span>
+                        {props.children}
+                        <Show when={props.languageDescriptionText}>
+                            <span class="govuk-visually-hidden"> {props.languageDescriptionText}</span>
                         </Show>
                     </a>
                 }
@@ -48,11 +48,11 @@ export default function LanguageNavigationItem(props: LanguageNavigationItemProp
                 <span
                     class="govuk-language-navigation__text"
                     aria-current="true"
-                    lang={local.lang}
-                    dir={local.dir}
+                    lang={props.lang}
+                    dir={props.dir}
                     {...rest}
                 >
-                    {local.children}
+                    {props.children}
                 </span>
             </Show>
         </li>

@@ -1,7 +1,7 @@
-/** @jsxImportSource solid-js */
+/** @jsxImportSource @solidjs/web */
 
-import { splitProps } from "solid-js";
-import type { JSX } from "solid-js";
+import { omit } from "solid-js";
+import type { JSX } from "@solidjs/web";
 
 type TabPanelProps = JSX.IntrinsicElements['div'] & {
     hidden?: boolean;
@@ -10,19 +10,19 @@ type TabPanelProps = JSX.IntrinsicElements['div'] & {
 };
 
 export default function TabPanel(props: TabPanelProps) {
-    const [local, rest] = splitProps(props, ["hidden", "class", "children"]);
+    const rest = omit(props, "hidden", "class", "children");
     const classes = () =>
         [
             "govuk-tabs__panel",
-            local.hidden ? "govuk-tabs__panel--hidden" : "",
-            local.class ?? "",
+            props.hidden ? "govuk-tabs__panel--hidden" : "",
+            props.class ?? "",
         ]
             .filter(Boolean)
             .join(" ");
 
     return (
         <div class={classes()} {...rest}>
-            {local.children ?? ""}
+            {props.children ?? ""}
         </div>
     );
 }

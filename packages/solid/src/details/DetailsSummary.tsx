@@ -1,7 +1,7 @@
-/** @jsxImportSource solid-js */
+/** @jsxImportSource @solidjs/web */
 
-import { splitProps } from "solid-js";
-import type { JSX } from "solid-js";
+import { omit } from "solid-js";
+import type { JSX } from "@solidjs/web";
 
 type DetailsSummaryProps = JSX.IntrinsicElements['summary'] & {
     class?: string;
@@ -9,14 +9,14 @@ type DetailsSummaryProps = JSX.IntrinsicElements['summary'] & {
 };
 
 export default function DetailsSummary(props: DetailsSummaryProps) {
-    const [local, rest] = splitProps(props, ["class", "children"]);
+    const rest = omit(props, "class", "children");
     const classes = () =>
-        ["govuk-details__summary", local.class ?? ""].filter(Boolean).join(" ");
+        ["govuk-details__summary", props.class ?? ""].filter(Boolean).join(" ");
 
     return (
         <summary class={classes()} {...rest}>
             <span class="govuk-details__summary-text">
-                {local.children ?? ""}
+                {props.children ?? ""}
             </span>
         </summary>
     );

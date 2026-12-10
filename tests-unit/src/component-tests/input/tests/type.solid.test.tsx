@@ -1,4 +1,4 @@
-/** @jsxImportSource solid-js */
+/** @jsxImportSource @solidjs/web */
 import { describe, it, expect } from "vitest";
 import { Input } from "@i-dot-ai-npm/component-library-solid";
 import { renderSolid } from "../../../render/solid";

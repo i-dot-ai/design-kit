@@ -1,7 +1,7 @@
-/** @jsxImportSource solid-js */
+/** @jsxImportSource @solidjs/web */
 
-import { splitProps } from "solid-js";
-import type { JSX } from "solid-js";
+import { omit } from "solid-js";
+import type { JSX } from "@solidjs/web";
 
 type ButtonProps = Omit<JSX.IntrinsicElements['a'] & JSX.IntrinsicElements['button'], 'type' | 'href'> & {
     secondary?: boolean;
@@ -25,27 +25,27 @@ const StartIcon = () => (
         viewBox="0 0 33 40"
         aria-hidden="true"
         // @ts-ignore-next-line: needed to match govuk html exactly
-        attr:focusable="false"
+        focusable="false"
     >
         <path fill="currentColor" d="M0 0h13l20 20-20 20H0l20-20z" />
     </svg>
 );
 
 export default function Button(props: ButtonProps) {
-    const [local, rest] = splitProps(props, ["secondary", "tertiary", "warning", "inverse", "small", "startButton", "href", "type", "class", "children"]);
+    const rest = omit(props, "secondary", "tertiary", "warning", "inverse", "small", "startButton", "href", "type", "class", "children");
 
-    const classes = () => ["govuk-button", local.secondary ? "govuk-button--secondary" : "", local.warning ? "govuk-button--warning" : "", local.inverse ? "govuk-button--inverse" : "", local.tertiary ? "govuk-button--tertiary" : "", local.small ? "govuk-button--small" : "", local.startButton ? "govuk-button--start" : "", local.class ?? ""].filter(Boolean).join(" ");
+    const classes = () => ["govuk-button", props.secondary ? "govuk-button--secondary" : "", props.warning ? "govuk-button--warning" : "", props.inverse ? "govuk-button--inverse" : "", props.tertiary ? "govuk-button--tertiary" : "", props.small ? "govuk-button--small" : "", props.startButton ? "govuk-button--start" : "", props.class ?? ""].filter(Boolean).join(" ");
 
     return (
-        local.href ? (
-            <a href={local.href} role="button" draggable="false" class={classes()} data-module="govuk-button" {...rest}>
-                {local.children ?? ""}
-                {local.startButton ? <StartIcon /> : null}
+        props.href ? (
+            <a href={props.href} role="button" draggable="false" class={classes()} data-module="govuk-button" {...rest}>
+                {props.children ?? ""}
+                {props.startButton ? <StartIcon /> : null}
             </a>
         ) : (
-            <button type={local.type ?? "submit"} class={classes()} data-module="govuk-button" {...rest}>
-                {local.children ?? ""}
-                {local.startButton ? <StartIcon /> : null}
+            <button type={props.type ?? "submit"} class={classes()} data-module="govuk-button" {...rest}>
+                {props.children ?? ""}
+                {props.startButton ? <StartIcon /> : null}
             </button>
         )
     );

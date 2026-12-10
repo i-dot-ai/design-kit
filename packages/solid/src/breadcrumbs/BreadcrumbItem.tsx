@@ -1,7 +1,7 @@
-/** @jsxImportSource solid-js */
+/** @jsxImportSource @solidjs/web */
 
-import { splitProps, Show } from "solid-js";
-import type { JSX } from "solid-js";
+import { Show, omit } from "solid-js";
+import type { JSX } from "@solidjs/web";
 
 type BreadcrumbItemProps = JSX.IntrinsicElements['li'] & {
     href?: string;
@@ -10,22 +10,22 @@ type BreadcrumbItemProps = JSX.IntrinsicElements['li'] & {
 };
 
 export default function BreadcrumbItem(props: BreadcrumbItemProps) {
-    const [local, rest] = splitProps(props, ["href", "class", "children"]);
+    const rest = omit(props, "href", "class", "children");
     const classes = () =>
-        ["govuk-breadcrumbs__list-item", local.class ?? ""].filter(Boolean).join(" ");
+        ["govuk-breadcrumbs__list-item", props.class ?? ""].filter(Boolean).join(" ");
 
     return (
         <Show
-            when={local.href !== undefined}
+            when={props.href !== undefined}
             fallback={
                 <li class={classes()} aria-current="page" {...rest}>
-                    {local.children ?? ""}
+                    {props.children ?? ""}
                 </li>
             }
         >
             <li class={classes()} {...rest}>
-                <a class="govuk-breadcrumbs__link" href={local.href}>
-                    {local.children ?? ""}
+                <a class="govuk-breadcrumbs__link" href={props.href}>
+                    {props.children ?? ""}
                 </a>
             </li>
         </Show>

@@ -1,7 +1,7 @@
-/** @jsxImportSource solid-js */
+/** @jsxImportSource @solidjs/web */
 
-import { splitProps } from "solid-js";
-import type { JSX } from "solid-js";
+import { omit } from "solid-js";
+import type { JSX } from "@solidjs/web";
 
 type RadioConditionalProps = JSX.IntrinsicElements['div'] & {
     hidden?: boolean;
@@ -11,19 +11,19 @@ type RadioConditionalProps = JSX.IntrinsicElements['div'] & {
 
 export default function RadioConditional(props: RadioConditionalProps) {
     const merged = { hidden: true, ...props };
-    const [local, rest] = splitProps(merged, ["hidden", "class", "children"]);
+    const rest = omit(merged, "hidden", "class", "children");
     const classes = () =>
         [
             "govuk-radios__conditional",
-            local.hidden ? "govuk-radios__conditional--hidden" : "",
-            local.class ?? "",
+            merged.hidden ? "govuk-radios__conditional--hidden" : "",
+            merged.class ?? "",
         ]
             .filter(Boolean)
             .join(" ");
 
     return (
         <div class={classes()} {...rest}>
-            {local.children ?? ""}
+            {merged.children ?? ""}
         </div>
     );
 }

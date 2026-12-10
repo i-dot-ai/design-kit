@@ -1,7 +1,7 @@
-/** @jsxImportSource solid-js */
+/** @jsxImportSource @solidjs/web */
 
-import { splitProps } from "solid-js";
-import type { JSX } from "solid-js";
+import { omit } from "solid-js";
+import type { JSX } from "@solidjs/web";
 
 type CookieBannerProps = JSX.IntrinsicElements['div'] & {
     class?: string;
@@ -9,13 +9,13 @@ type CookieBannerProps = JSX.IntrinsicElements['div'] & {
 };
 
 export default function CookieBanner(props: CookieBannerProps) {
-    const [local, rest] = splitProps(props, ["class", "children"]);
+    const rest = omit(props, "class", "children");
     const classes = () =>
-        ["govuk-cookie-banner", local.class ?? ""].filter(Boolean).join(" ");
+        ["govuk-cookie-banner", props.class ?? ""].filter(Boolean).join(" ");
 
     return (
         <div class={classes()} data-nosnippet="" role="region" aria-label="Cookie banner" {...rest}>
-            {local.children ?? ""}
+            {props.children ?? ""}
         </div>
     );
 }

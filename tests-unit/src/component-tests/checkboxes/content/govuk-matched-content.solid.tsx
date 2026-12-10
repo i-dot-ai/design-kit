@@ -1,5 +1,5 @@
-/** @jsxImportSource solid-js */
-import type { JSX } from "solid-js";
+/** @jsxImportSource @solidjs/web */
+import type { JSX } from "@solidjs/web";
 import { Input, InputLabel } from "@i-dot-ai-npm/component-library-solid";
 
 export const conditionalContent: Record<string, JSX.Element> = {

@@ -1,7 +1,7 @@
-/** @jsxImportSource solid-js */
+/** @jsxImportSource @solidjs/web */
 
-import { splitProps } from "solid-js";
-import type { JSX } from "solid-js";
+import { omit } from "solid-js";
+import type { JSX } from "@solidjs/web";
 
 type InputLabelProps = JSX.IntrinsicElements['label'] & {
     size?: "small" | "medium" | "large" | "xl";
@@ -10,19 +10,19 @@ type InputLabelProps = JSX.IntrinsicElements['label'] & {
 };
 
 export default function InputLabel(props: InputLabelProps) {
-    const [local, rest] = splitProps(props, ["size", "class", "children"]);
+    const rest = omit(props, "size", "class", "children");
     const classes = () =>
         [
             "govuk-label",
-            (local.size ? { "small": "govuk-label--s", "medium": "govuk-label--m", "large": "govuk-label--l", "xl": "govuk-label--xl" }[local.size] : ""),
-            local.class ?? "",
+            (props.size ? { "small": "govuk-label--s", "medium": "govuk-label--m", "large": "govuk-label--l", "xl": "govuk-label--xl" }[props.size] : ""),
+            props.class ?? "",
         ]
             .filter(Boolean)
             .join(" ");
 
     return (
         <label class={classes()} {...rest}>
-            {local.children ?? ""}
+            {props.children ?? ""}
         </label>
     );
 }

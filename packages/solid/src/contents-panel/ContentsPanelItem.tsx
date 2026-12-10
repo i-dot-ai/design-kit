@@ -1,7 +1,7 @@
-/** @jsxImportSource solid-js */
+/** @jsxImportSource @solidjs/web */
 
-import { splitProps } from "solid-js";
-import type { JSX } from "solid-js";
+import { omit } from "solid-js";
+import type { JSX } from "@solidjs/web";
 
 type ContentsPanelItemProps = JSX.IntrinsicElements['li'] & {
     href?: string;
@@ -11,12 +11,12 @@ type ContentsPanelItemProps = JSX.IntrinsicElements['li'] & {
 };
 
 export default function ContentsPanelItem(props: ContentsPanelItemProps) {
-    const [local, rest] = splitProps(props, ["href", "current", "class", "children"]);
+    const rest = omit(props, "href", "current", "class", "children");
     const itemClasses = () =>
         [
             "contents-panel__list-item",
-            local.current ? "contents-panel__list-item--current" : "",
-            local.class ?? "",
+            props.current ? "contents-panel__list-item--current" : "",
+            props.class ?? "",
         ]
             .filter(Boolean)
             .join(" ");
@@ -25,10 +25,10 @@ export default function ContentsPanelItem(props: ContentsPanelItemProps) {
         <li class={itemClasses()} {...rest}>
             <a
                 class="contents-panel__link govuk-link govuk-link--no-visited-state govuk-link--no-underline"
-                href={local.href}
-                aria-current={local.current ? "page" : undefined}
+                href={props.href}
+                aria-current={props.current ? "page" : undefined}
             >
-                {local.children}
+                {props.children}
             </a>
         </li>
     );

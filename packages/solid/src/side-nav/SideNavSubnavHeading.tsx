@@ -1,7 +1,7 @@
-/** @jsxImportSource solid-js */
+/** @jsxImportSource @solidjs/web */
 
-import { splitProps } from "solid-js";
-import type { JSX } from "solid-js";
+import { omit } from "solid-js";
+import type { JSX } from "@solidjs/web";
 
 type SideNavSubnavHeadingProps = JSX.IntrinsicElements['h3'] & {
     class?: string;
@@ -9,13 +9,13 @@ type SideNavSubnavHeadingProps = JSX.IntrinsicElements['h3'] & {
 };
 
 export default function SideNavSubnavHeading(props: SideNavSubnavHeadingProps) {
-    const [local, rest] = splitProps(props, ["class", "children"]);
+    const rest = omit(props, "class", "children");
     const classes = () =>
-        ["side-nav__section-heading", local.class ?? ""].filter(Boolean).join(" ");
+        ["side-nav__section-heading", props.class ?? ""].filter(Boolean).join(" ");
 
     return (
         <h3 class={classes()} {...rest}>
-            {local.children ?? ""}
+            {props.children ?? ""}
         </h3>
     );
 }

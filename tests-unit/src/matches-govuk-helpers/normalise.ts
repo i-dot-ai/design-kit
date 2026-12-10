@@ -10,6 +10,8 @@ import type { Shape } from "./reduce.js";
 const NOISE_ATTRS = new Set<string>([
     // Solid hydration keys
     "data-hk",
+    // Solid 2's `_hk` marker, which node-html-parser reads as `hk`
+    "hk",
     // Generic hydration/runtime markers
     "data-svelte-h",
 ]);

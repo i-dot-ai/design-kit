@@ -1,7 +1,7 @@
-/** @jsxImportSource solid-js */
+/** @jsxImportSource @solidjs/web */
 
-import { splitProps, Show, mergeProps } from "solid-js";
-import type { JSX } from "solid-js";
+import { Show, merge, omit } from "solid-js";
+import type { JSX } from "@solidjs/web";
 
 type ServiceNavigationProps = JSX.IntrinsicElements['section'] & JSX.IntrinsicElements['div'] & {
     sideNav?: boolean;
@@ -21,11 +21,11 @@ type ServiceNavigationProps = JSX.IntrinsicElements['section'] & JSX.IntrinsicEl
 };
 
 export default function ServiceNavigation(rawProps: ServiceNavigationProps) {
-    const props = mergeProps(
+    const props = merge(
         { navigationId: "navigation", menuButtonText: "Menu", hasNavigation: true },
         rawProps,
     );
-    const [local, rest] = splitProps(props, [
+    const rest = omit(props,
         "sideNav",
         "inverse",
         "serviceName",
@@ -39,63 +39,63 @@ export default function ServiceNavigation(rawProps: ServiceNavigationProps) {
         "endSlotInline",
         "class",
         "children",
-    ]);
+    );
 
     const classes = () =>
         [
             "govuk-service-navigation",
-            local.sideNav ? "govuk-service-navigation--side-nav" : "",
-            local.inverse ? "govuk-service-navigation--inverse" : "",
-            local.class ?? "",
+            props.sideNav ? "govuk-service-navigation--side-nav" : "",
+            props.inverse ? "govuk-service-navigation--inverse" : "",
+            props.class ?? "",
         ]
             .filter(Boolean)
             .join(" ");
 
-    const navLabel = () => local.ariaLabel ?? local.menuButtonText;
+    const navLabel = () => props.ariaLabel ?? props.menuButtonText;
     const containerClasses = () =>
         [
             "govuk-width-container",
-            local.endSlotInline ? "govuk-service-navigation__inlining-container" : "",
+            props.endSlotInline ? "govuk-service-navigation__inlining-container" : "",
         ]
             .filter(Boolean)
             .join(" ");
-    const useSection = () => local.serviceName !== undefined || local.endSlot !== undefined;
+    const useSection = () => props.serviceName !== undefined || props.endSlot !== undefined;
 
     const inner = () => (
         <div class={containerClasses()}>
             <div class="govuk-service-navigation__container">
-                <Show when={local.serviceName !== undefined}>
+                <Show when={props.serviceName !== undefined}>
                     <span class="govuk-service-navigation__service-name">
                         <Show
-                            when={local.serviceUrl !== undefined}
-                            fallback={<span class="govuk-service-navigation__text">{local.serviceName}</span>}
+                            when={props.serviceUrl !== undefined}
+                            fallback={<span class="govuk-service-navigation__text">{props.serviceName}</span>}
                         >
-                            <a href={local.serviceUrl} class="govuk-service-navigation__link">
-                                {local.serviceName}
+                            <a href={props.serviceUrl} class="govuk-service-navigation__link">
+                                {props.serviceName}
                             </a>
                         </Show>
                     </span>
                 </Show>
-                <Show when={local.hasNavigation}>
+                <Show when={props.hasNavigation}>
                     <nav aria-label={navLabel()} class="govuk-service-navigation__wrapper">
-                        <Show when={local.collapseNavigationOnMobile ?? local.hasNavigation}>
+                        <Show when={props.collapseNavigationOnMobile ?? props.hasNavigation}>
                             <button
                                 type="button"
                                 class="govuk-service-navigation__toggle govuk-js-service-navigation-toggle"
-                                aria-controls={local.navigationId}
+                                aria-controls={props.navigationId}
                                 hidden
                                 aria-hidden="true"
                             >
-                                {local.menuButtonText}
+                                {props.menuButtonText}
                             </button>
                         </Show>
-                        <ul class="govuk-service-navigation__list" id={local.navigationId}>
-                            {local.children ?? ""}
+                        <ul class="govuk-service-navigation__list" id={props.navigationId}>
+                            {props.children ?? ""}
                         </ul>
                     </nav>
                 </Show>
             </div>
-            {local.endSlot}
+            {props.endSlot}
         </div>
     );
 
@@ -109,7 +109,7 @@ export default function ServiceNavigation(rawProps: ServiceNavigationProps) {
             }
         >
             <section
-                aria-label={local.ariaLabel ?? "Service information"}
+                aria-label={props.ariaLabel ?? "Service information"}
                 class={classes()}
                 data-module="govuk-service-navigation"
                 {...rest}

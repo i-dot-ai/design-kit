@@ -1,6 +1,6 @@
-/** @jsxImportSource solid-js */
+/** @jsxImportSource @solidjs/web */
 import { For, Show } from "solid-js";
-import type { JSX } from "solid-js";
+import type { JSX } from "@solidjs/web";
 import { ServiceNavigation, ServiceNavigationItem } from "@i-dot-ai-npm/component-library-solid";
 import type { NavItem, ServiceNavData } from "../match-govuk-mappings.js";
 

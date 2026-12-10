@@ -1,7 +1,7 @@
-/** @jsxImportSource solid-js */
+/** @jsxImportSource @solidjs/web */
 
-import { splitProps } from "solid-js";
-import type { JSX } from "solid-js";
+import { omit } from "solid-js";
+import type { JSX } from "@solidjs/web";
 
 type TextareaProps = JSX.IntrinsicElements['textarea'] & {
     error?: boolean;
@@ -11,18 +11,18 @@ type TextareaProps = JSX.IntrinsicElements['textarea'] & {
 };
 
 export default function Textarea(props: TextareaProps) {
-    const [local, rest] = splitProps(props, ["error", "subtle", "value", "class"]);
+    const rest = omit(props, "error", "subtle", "value", "class");
     const classes = () =>
         [
             "govuk-textarea",
-            local.error ? "govuk-textarea--error" : "",
-            local.subtle ? "govuk-textarea--subtle" : "",
-            local.class ?? "",
+            props.error ? "govuk-textarea--error" : "",
+            props.subtle ? "govuk-textarea--subtle" : "",
+            props.class ?? "",
         ]
             .filter(Boolean)
             .join(" ");
 
     return (
-        <textarea class={classes()} {...rest}>{local.value ?? ""}</textarea>
+        <textarea class={classes()} {...rest}>{props.value ?? ""}</textarea>
     );
 }

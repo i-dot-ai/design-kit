@@ -1,7 +1,7 @@
-/** @jsxImportSource solid-js */
+/** @jsxImportSource @solidjs/web */
 
-import { splitProps } from "solid-js";
-import type { JSX } from "solid-js";
+import { omit } from "solid-js";
+import type { JSX } from "@solidjs/web";
 
 type ModalBodyProps = JSX.IntrinsicElements["div"] & {
     class?: string;
@@ -9,12 +9,12 @@ type ModalBodyProps = JSX.IntrinsicElements["div"] & {
 };
 
 export default function ModalBody(props: ModalBodyProps) {
-    const [local, rest] = splitProps(props, ["class", "children"]);
-    const classes = () => ["iai-modal__body", local.class ?? ""].filter(Boolean).join(" ");
+    const rest = omit(props, "class", "children");
+    const classes = () => ["iai-modal__body", props.class ?? ""].filter(Boolean).join(" ");
 
     return (
         <div class={classes()} {...rest}>
-            {local.children}
+            {props.children}
         </div>
     );
 }

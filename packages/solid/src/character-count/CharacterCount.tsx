@@ -1,7 +1,7 @@
-/** @jsxImportSource solid-js */
+/** @jsxImportSource @solidjs/web */
 
-import { splitProps } from "solid-js";
-import type { JSX } from "solid-js";
+import { omit } from "solid-js";
+import type { JSX } from "@solidjs/web";
 
 type CharacterCountProps = JSX.IntrinsicElements['textarea'] & {
     class?: string;
@@ -9,11 +9,11 @@ type CharacterCountProps = JSX.IntrinsicElements['textarea'] & {
 };
 
 export default function CharacterCount(props: CharacterCountProps) {
-    const [local, rest] = splitProps(props, ["class", "children"]);
+    const rest = omit(props, "class", "children");
     const classes = () =>
-        ["govuk-textarea govuk-js-character-count", local.class ?? ""].filter(Boolean).join(" ");
+        ["govuk-textarea govuk-js-character-count", props.class ?? ""].filter(Boolean).join(" ");
 
     return (
-        <textarea class={classes()} {...rest}>{local.children ?? ""}</textarea>
+        <textarea class={classes()} {...rest}>{props.children ?? ""}</textarea>
     );
 }

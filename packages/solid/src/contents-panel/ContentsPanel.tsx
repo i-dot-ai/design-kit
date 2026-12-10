@@ -1,7 +1,7 @@
-/** @jsxImportSource solid-js */
+/** @jsxImportSource @solidjs/web */
 
-import { splitProps } from "solid-js";
-import type { JSX } from "solid-js";
+import { omit } from "solid-js";
+import type { JSX } from "@solidjs/web";
 
 type ContentsPanelProps = JSX.IntrinsicElements['nav'] & {
     heading?: string;
@@ -11,17 +11,17 @@ type ContentsPanelProps = JSX.IntrinsicElements['nav'] & {
 };
 
 export default function ContentsPanel(props: ContentsPanelProps) {
-    const [local, rest] = splitProps(props, ["heading", "headingId", "class", "children"]);
-    const headingId = () => local.headingId ?? "contents-panel-heading";
+    const rest = omit(props, "heading", "headingId", "class", "children");
+    const headingId = () => props.headingId ?? "contents-panel-heading";
     const classes = () =>
-        ["contents-panel", local.class ?? ""].filter(Boolean).join(" ");
+        ["contents-panel", props.class ?? ""].filter(Boolean).join(" ");
 
     return (
         <nav class={classes()} aria-labelledby={headingId()} {...rest}>
             <h2 class="govuk-visually-hidden" id={headingId()}>
-                {local.heading ?? "Pages in this section"}
+                {props.heading ?? "Pages in this section"}
             </h2>
-            {local.children}
+            {props.children}
         </nav>
     );
 }

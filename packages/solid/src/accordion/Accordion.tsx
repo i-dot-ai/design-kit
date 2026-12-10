@@ -1,7 +1,7 @@
-/** @jsxImportSource solid-js */
+/** @jsxImportSource @solidjs/web */
 
-import { splitProps, onMount } from "solid-js";
-import type { JSX } from "solid-js";
+import { onSettled, omit } from "solid-js";
+import type { JSX } from "@solidjs/web";
 
 type AccordionProps = JSX.IntrinsicElements['div'] & {
     class?: string;
@@ -10,10 +10,10 @@ type AccordionProps = JSX.IntrinsicElements['div'] & {
 
 export default function Accordion(props: AccordionProps) {
     let el: HTMLDivElement | undefined;
-    const [local, rest] = splitProps(props, ["class", "children"]);
+    const rest = omit(props, "class", "children");
     const classes = () =>
-        ["govuk-accordion", local.class ?? ""].filter(Boolean).join(" ");
-    onMount(() => {
+        ["govuk-accordion", props.class ?? ""].filter(Boolean).join(" ");
+    onSettled(() => {
         if (!el) return;
         // Dynamic import keeps govuk-frontend out of SSR.
         void import("govuk-frontend").then(({ Accordion }) => {
@@ -25,7 +25,7 @@ export default function Accordion(props: AccordionProps) {
 
     return (
         <div class={classes()} data-module="govuk-accordion" ref={el} {...rest}>
-            {local.children ?? ""}
+            {props.children ?? ""}
         </div>
     );
 }

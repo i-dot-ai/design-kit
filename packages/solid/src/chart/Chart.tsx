@@ -1,8 +1,8 @@
-/** @jsxImportSource solid-js */
+/** @jsxImportSource @solidjs/web */
 
-import { createEffect, For, onCleanup, Show, splitProps } from "solid-js";
-import { Dynamic } from "solid-js/web";
-import type { JSX } from "solid-js";
+import { createEffect, For, Show, omit } from "solid-js";
+import { Dynamic } from "@solidjs/web";
+import type { JSX } from "@solidjs/web";
 import { initChart, formatChartValue } from "@i-dot-ai-npm/component-library-frontend";
 import type { ChartData, ChartGridLines, ChartHeadingLevel, ChartVariant } from "@i-dot-ai-npm/component-library-frontend";
 import Details from "../details/Details";
@@ -35,53 +35,54 @@ type ChartProps = Omit<JSX.IntrinsicElements["div"], "children" | "title"> & {
 };
 
 export default function Chart(props: ChartProps) {
-    const [local, rest] = splitProps(props, ["variant", "title", "description", "headingLevel", "data", "format", "showNullValuesAsZero", "gridLines", "class"]);
+    const rest = omit(props, "variant", "title", "description", "headingLevel", "data", "format", "showNullValuesAsZero", "gridLines", "class");
     let el: HTMLDivElement | undefined;
 
     const classes = () =>
-        ["iai-chart", `iai-chart--${local.variant}`, local.class ?? ""].filter(Boolean).join(" ");
+        ["iai-chart", `iai-chart--${props.variant}`, props.class ?? ""].filter(Boolean).join(" ");
     // Pie and doughnut colour each label from the first dataset's colour list.
     const sliceColours = () => {
-        const colour = local.data.datasets[0]?.colour;
+        const colour = props.data.datasets[0]?.colour;
         return Array.isArray(colour) ? colour : [];
     };
 
-    createEffect(() => {
-        // Track everything that ends up in the table, so the chart redraws when it changes.
-        JSON.stringify([local.data, local.variant, local.title, local.description]);
-        // Read before the delay below, which Solid does not track, so a new format redraws the chart.
-        const format = local.format;
-        const showNulls = local.showNullValuesAsZero;
-        const gridLines = local.gridLines;
-        let chart: ReturnType<typeof initChart>;
-        let cancelled = false;
-        // Draw after Solid has updated the table.
-        queueMicrotask(() => {
-            if (!cancelled && el) chart = initChart(el, { format, showNullValuesAsZero: showNulls, gridLines });
-        });
-        onCleanup(() => {
-            cancelled = true;
-            chart?.destroy();
-        });
-    });
+    createEffect(
+        () => {
+            // Track everything that ends up in the table, so the chart redraws when it changes.
+            JSON.stringify([props.data, props.variant, props.title, props.description]);
+            return { format: props.format, showNullValuesAsZero: props.showNullValuesAsZero, gridLines: props.gridLines };
+        },
+        (options) => {
+            let chart: ReturnType<typeof initChart>;
+            let cancelled = false;
+            // Draw after Solid has updated the table.
+            queueMicrotask(() => {
+                if (!cancelled && el) chart = initChart(el, options);
+            });
+            return () => {
+                cancelled = true;
+                chart?.destroy();
+            };
+        },
+    );
 
     return (
-        <div ref={el} class={classes()} data-module="iai-chart" data-iai-chart-grid-lines={local.gridLines} {...rest}>
-            <Dynamic component={`h${local.headingLevel ?? 3}`} class="govuk-heading-m">
-                {local.title}
+        <div ref={el} class={classes()} data-module="iai-chart" data-iai-chart-grid-lines={props.gridLines} {...rest}>
+            <Dynamic component={`h${props.headingLevel ?? 3}`} class="govuk-heading-m">
+                {props.title}
             </Dynamic>
-            <Show when={local.description}>
-                <p class="govuk-body iai-chart__description">{local.description}</p>
+            <Show when={props.description}>
+                <p class="govuk-body iai-chart__description">{props.description}</p>
             </Show>
             <Details>
-                <DetailsSummary>Show data<span class="govuk-visually-hidden"> for {local.title}</span></DetailsSummary>
+                <DetailsSummary>Show data<span class="govuk-visually-hidden"> for {props.title}</span></DetailsSummary>
                 <DetailsText>
                     <Table>
-                        <TableCaption size="small">{local.title}</TableCaption>
+                        <TableCaption size="small">{props.title}</TableCaption>
                         <TableHead>
                             <TableRow>
-                                <TableHeader>{local.data.heading}</TableHeader>
-                                <For each={local.data.datasets}>
+                                <TableHeader>{props.data.heading}</TableHeader>
+                                <For each={props.data.datasets}>
                                     {(dataset) => (
                                         <TableHeader
                                             numeric
@@ -95,18 +96,18 @@ export default function Chart(props: ChartProps) {
                             </TableRow>
                         </TableHead>
                         <TableBody>
-                            <For each={local.data.labels}>
+                            <For each={props.data.labels}>
                                 {(label, row) => (
                                     <TableRow>
                                         <TableHeader scope="row" data-iai-chart-colour={sliceColours()[row()]}>
                                             {label}
                                         </TableHeader>
-                                        <For each={local.data.datasets}>
+                                        <For each={props.data.datasets}>
                                             {(dataset) => {
                                                 const value = () => dataset.data[row()];
                                                 return (
-                                                    <TableCell numeric data-value={local.format && value() != null ? value() : undefined}>
-                                                        {value() == null ? "–" : local.format ? local.format(value()!) : formatChartValue(value()!)}
+                                                    <TableCell numeric data-value={props.format && value() != null ? value() : undefined}>
+                                                        {value() == null ? "–" : props.format ? props.format(value()!) : formatChartValue(value()!)}
                                                     </TableCell>
                                                 );
                                             }}

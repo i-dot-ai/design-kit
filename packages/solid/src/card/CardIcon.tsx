@@ -1,7 +1,7 @@
-/** @jsxImportSource solid-js */
+/** @jsxImportSource @solidjs/web */
 
-import { splitProps } from "solid-js";
-import type { JSX } from "solid-js";
+import { omit } from "solid-js";
+import type { JSX } from "@solidjs/web";
 
 type CardIconProps = JSX.IntrinsicElements['div'] & {
     class?: string;
@@ -9,13 +9,13 @@ type CardIconProps = JSX.IntrinsicElements['div'] & {
 };
 
 export default function CardIcon(props: CardIconProps) {
-    const [local, rest] = splitProps(props, ["class", "children"]);
+    const rest = omit(props, "class", "children");
     const classes = () =>
-        ["iai-card__icon", local.class ?? ""].filter(Boolean).join(" ");
+        ["iai-card__icon", props.class ?? ""].filter(Boolean).join(" ");
 
     return (
         <div class={classes()} aria-hidden="true" {...rest}>
-            {local.children ?? ""}
+            {props.children ?? ""}
         </div>
     );
 }

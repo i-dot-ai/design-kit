@@ -1,7 +1,7 @@
-/** @jsxImportSource solid-js */
+/** @jsxImportSource @solidjs/web */
 
-import { splitProps } from "solid-js";
-import type { JSX } from "solid-js";
+import { omit } from "solid-js";
+import type { JSX } from "@solidjs/web";
 
 type SummaryListProps = JSX.IntrinsicElements['dl'] & {
     noBorder?: boolean;
@@ -10,19 +10,19 @@ type SummaryListProps = JSX.IntrinsicElements['dl'] & {
 };
 
 export default function SummaryList(props: SummaryListProps) {
-    const [local, rest] = splitProps(props, ["noBorder", "class", "children"]);
+    const rest = omit(props, "noBorder", "class", "children");
     const classes = () =>
         [
             "govuk-summary-list",
-            local.noBorder ? "govuk-summary-list--no-border" : "",
-            local.class ?? "",
+            props.noBorder ? "govuk-summary-list--no-border" : "",
+            props.class ?? "",
         ]
             .filter(Boolean)
             .join(" ");
 
     return (
         <dl class={classes()} {...rest}>
-            {local.children ?? ""}
+            {props.children ?? ""}
         </dl>
     );
 }

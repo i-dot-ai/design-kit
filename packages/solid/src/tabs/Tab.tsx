@@ -1,7 +1,7 @@
-/** @jsxImportSource solid-js */
+/** @jsxImportSource @solidjs/web */
 
-import { splitProps } from "solid-js";
-import type { JSX } from "solid-js";
+import { omit } from "solid-js";
+import type { JSX } from "@solidjs/web";
 
 type TabProps = JSX.IntrinsicElements['a'] & {
     selected?: boolean;
@@ -10,14 +10,14 @@ type TabProps = JSX.IntrinsicElements['a'] & {
 };
 
 export default function Tab(props: TabProps) {
-    const [local, rest] = splitProps(props, ["selected", "class", "children"]);
+    const rest = omit(props, "selected", "class", "children");
     const classes = () =>
-        ["govuk-tabs__tab", local.class ?? ""].filter(Boolean).join(" ");
+        ["govuk-tabs__tab", props.class ?? ""].filter(Boolean).join(" ");
 
     return (
-        <li class={["govuk-tabs__list-item", local.selected ? "govuk-tabs__list-item--selected" : ""].filter(Boolean).join(" ")}>
+        <li class={["govuk-tabs__list-item", props.selected ? "govuk-tabs__list-item--selected" : ""].filter(Boolean).join(" ")}>
             <a class={classes()} {...rest}>
-                {local.children ?? ""}
+                {props.children ?? ""}
             </a>
         </li>
     );

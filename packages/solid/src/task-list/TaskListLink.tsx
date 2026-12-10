@@ -1,7 +1,7 @@
-/** @jsxImportSource solid-js */
+/** @jsxImportSource @solidjs/web */
 
-import { splitProps } from "solid-js";
-import type { JSX } from "solid-js";
+import { omit } from "solid-js";
+import type { JSX } from "@solidjs/web";
 
 type TaskListLinkProps = JSX.IntrinsicElements['a'] & {
     class?: string;
@@ -9,13 +9,13 @@ type TaskListLinkProps = JSX.IntrinsicElements['a'] & {
 };
 
 export default function TaskListLink(props: TaskListLinkProps) {
-    const [local, rest] = splitProps(props, ["class", "children"]);
+    const rest = omit(props, "class", "children");
     const classes = () =>
-        ["govuk-link govuk-task-list__link", local.class ?? ""].filter(Boolean).join(" ");
+        ["govuk-link govuk-task-list__link", props.class ?? ""].filter(Boolean).join(" ");
 
     return (
         <a class={classes()} {...rest}>
-            {local.children ?? ""}
+            {props.children ?? ""}
         </a>
     );
 }
