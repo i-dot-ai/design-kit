@@ -1,0 +1,87 @@
+---
+name: Avatar
+status: new
+---
+
+## Default
+
+Show the person's full name next to the avatar wherever space allows.
+
+<Example optionsHref="#component-options" component="avatar" html="./examples/default.html" react="./examples/default.react.tsx" svelte="./examples/default.svelte" solid="./examples/default.solid.tsx" />
+
+## Small space
+
+Use the initials-only version when there is not space for the full name, for example on mobile. In these cases, hide the initials and give the full name to screen readers. The examples below show the best way to do this.
+
+<Example optionsHref="#component-options" component="avatar" html="./examples/small-space.html" react="./examples/small-space.react.tsx" svelte="./examples/small-space.svelte" solid="./examples/small-space.solid.tsx" />
+
+## Fallback icon
+
+Show the person icon when no name is known, with a label beside it.
+
+<Example optionsHref="#component-options" component="avatar" html="./examples/icon.html" react="./examples/icon.react.tsx" svelte="./examples/icon.svelte" solid="./examples/icon.solid.tsx" />
+
+## Inverse
+
+Use the inverse variant on dark backgrounds.
+
+<Example optionsHref="#component-options" component="avatar" html="./examples/inverse.html" react="./examples/inverse.react.tsx" svelte="./examples/inverse.svelte" solid="./examples/inverse.solid.tsx" />
+
+## Multiple avatars
+
+Use a group of avatars to show several people together, for example everyone assigned to a task. If there are too many to fit, show the first few and how many more there are.
+
+<Example optionsHref="#component-options" component="avatar" html="./examples/multiple.html" react="./examples/multiple.react.tsx" svelte="./examples/multiple.svelte" solid="./examples/multiple.solid.tsx" />
+
+## Sizes
+
+Use the small and large sizes where the default medium size does not fit.
+
+<Example optionsHref="#component-options" component="avatar" html="./examples/sizes.html" react="./examples/sizes.react.tsx" svelte="./examples/sizes.svelte" solid="./examples/sizes.solid.tsx" />
+
+## Button or link
+
+Only make the avatar itself a button or link when you are using the initials-only version. If the full name is shown, put the avatar and the name together inside a [button](/components/button) instead.
+
+<Example optionsHref="#component-options" component="avatar" html="./examples/button-or-link.html" />
+
+## When to use this component
+
+Use the avatar to represent a person in a compact way — beside their name in a list of users, a comment, a task assignee or an account header.
+
+The avatar is a locator, not a classifier: it points at the person, their name does the identifying. Show the full name next to it wherever space allows.
+
+The avatar is a familiar component that users will know means a profile. It is therefore easier for users to understand quickly that the link will be to a profile page.
+
+## When not to use this component
+
+Do not use the avatar in place of a name where there is space for one. Initials are not meaningful on their own, and people who share initials are not distinguishable from each other.
+
+Do not use it to distinguish users by colour. The avatar has one colour and an inverse so that colour never carries meaning — if a product needs to flag status or category, do that with text or a status component, not the avatar. This also enables us to ensure that appropriate contrast is there.
+
+## Component options
+
+These are the same for React, Svelte and Solid.
+
+| Option | Type | Required | Description |
+| --- | --- | --- | --- |
+| `fullName` | text | No | The person's full name. The first letter of each of the first two words, uppercased, is shown as initials. |
+| `announceFullName` | boolean | No | Reads the full name to screen reader users instead of the initials. Use it when the name is not shown next to the avatar. Defaults to `false`. |
+| `size` | text | No | `"small"` or `"large"`; the default is medium. Adds the `iai-avatar--small` or `iai-avatar--large` modifier. |
+| `inverse` | boolean | No | Adds the `iai-avatar--inverse` modifier, for use on dark backgrounds. |
+| `href` | text | No | Renders the avatar as a link. Use only with the initials-only version. |
+| `onClick` | function | No | Renders the avatar as a button (`onclick` in Svelte). Use only with the initials-only version. |
+| `children` | node | No | Replaces the initials and fallback icon — your own logo, image or other content. |
+| `class` | text | No | Adds extra classes to the outer `span`. |
+
+### AvatarGroup options
+
+| Option | Type | Required | Description |
+| --- | --- | --- | --- |
+| `fullNames` | text list | No | The people's full names. The group renders an avatar for each, with the full name for screen reader users. Use `children` instead if you need links, buttons or your own content. |
+| `maxNumber` | number | No | The most avatars to show from `fullNames`. Any more are replaced by a "+N" avatar. |
+| `children` | node | No | Your own avatars and content, such as link or button avatars, or a name next to an avatar. Ignored when `fullNames` is passed. |
+| `class` | text | No | Adds extra classes to the outer `div`. |
+
+The fallback icon is an inline SVG, so no icon library is needed in
+React, Solid or Svelte — the component draws it itself.
