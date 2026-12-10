@@ -1,7 +1,7 @@
-/** @jsxImportSource solid-js */
+/** @jsxImportSource @solidjs/web */
 
-import { splitProps } from "solid-js";
-import type { JSX } from "solid-js";
+import { omit } from "solid-js";
+import type { JSX } from "@solidjs/web";
 
 type SelectOptionProps = JSX.IntrinsicElements['option'] & {
     class?: string;
@@ -9,13 +9,13 @@ type SelectOptionProps = JSX.IntrinsicElements['option'] & {
 };
 
 export default function SelectOption(props: SelectOptionProps) {
-    const [local, rest] = splitProps(props, ["class", "children"]);
+    const rest = omit(props, "class", "children");
     const classes = () =>
-        ["", local.class ?? ""].filter(Boolean).join(" ");
+        ["", props.class ?? ""].filter(Boolean).join(" ");
 
     return (
         <option class={classes()} {...rest}>
-            {local.children ?? ""}
+            {props.children ?? ""}
         </option>
     );
 }

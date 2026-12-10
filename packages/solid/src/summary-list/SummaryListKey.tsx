@@ -1,7 +1,7 @@
-/** @jsxImportSource solid-js */
+/** @jsxImportSource @solidjs/web */
 
-import { splitProps } from "solid-js";
-import type { JSX } from "solid-js";
+import { omit } from "solid-js";
+import type { JSX } from "@solidjs/web";
 
 type SummaryListKeyProps = JSX.IntrinsicElements['dt'] & {
     class?: string;
@@ -9,13 +9,13 @@ type SummaryListKeyProps = JSX.IntrinsicElements['dt'] & {
 };
 
 export default function SummaryListKey(props: SummaryListKeyProps) {
-    const [local, rest] = splitProps(props, ["class", "children"]);
+    const rest = omit(props, "class", "children");
     const classes = () =>
-        ["govuk-summary-list__key", local.class ?? ""].filter(Boolean).join(" ");
+        ["govuk-summary-list__key", props.class ?? ""].filter(Boolean).join(" ");
 
     return (
         <dt class={classes()} {...rest}>
-            {local.children ?? ""}
+            {props.children ?? ""}
         </dt>
     );
 }

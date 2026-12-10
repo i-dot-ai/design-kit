@@ -1,7 +1,7 @@
-/** @jsxImportSource solid-js */
+/** @jsxImportSource @solidjs/web */
 
-import { splitProps } from "solid-js";
-import type { JSX } from "solid-js";
+import { omit } from "solid-js";
+import type { JSX } from "@solidjs/web";
 
 type CardLinkProps = JSX.IntrinsicElements['a'] & {
     class?: string;
@@ -9,13 +9,13 @@ type CardLinkProps = JSX.IntrinsicElements['a'] & {
 };
 
 export default function CardLink(props: CardLinkProps) {
-    const [local, rest] = splitProps(props, ["class", "children"]);
+    const rest = omit(props, "class", "children");
     const classes = () =>
-        ["iai-card__link", local.class ?? ""].filter(Boolean).join(" ");
+        ["iai-card__link", props.class ?? ""].filter(Boolean).join(" ");
 
     return (
         <a class={classes()} {...rest}>
-            {local.children ?? ""}
+            {props.children ?? ""}
         </a>
     );
 }

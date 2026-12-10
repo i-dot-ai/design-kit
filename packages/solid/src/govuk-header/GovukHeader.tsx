@@ -1,7 +1,7 @@
-/** @jsxImportSource solid-js */
+/** @jsxImportSource @solidjs/web */
 
-import { splitProps } from "solid-js";
-import type { JSX } from "solid-js";
+import { omit } from "solid-js";
+import type { JSX } from "@solidjs/web";
 
 const CROWN_LOGO = `<svg
             focusable="false"
@@ -34,20 +34,20 @@ type GovukHeaderProps = JSX.IntrinsicElements['div'] & {
 };
 
 export default function GovukHeader(props: GovukHeaderProps) {
-    const [local, rest] = splitProps(props, [
+    const rest = omit(props,
         "homepageUrl",
         "productName",
         "containerClasses",
         "class",
-    ]);
-    const classes = () => ["govuk-header", local.class ?? ""].filter(Boolean).join(" ");
+    );
+    const classes = () => ["govuk-header", props.class ?? ""].filter(Boolean).join(" ");
     const containerClass = () =>
-        ["govuk-header__container", local.containerClasses ?? "govuk-width-container"]
+        ["govuk-header__container", props.containerClasses ?? "govuk-width-container"]
             .filter(Boolean)
             .join(" ");
     const linkHtml = () =>
-        local.productName
-            ? `${CROWN_LOGO}<span class="govuk-header__product-name">${local.productName}</span>`
+        props.productName
+            ? `${CROWN_LOGO}<span class="govuk-header__product-name">${props.productName}</span>`
             : CROWN_LOGO;
 
     return (
@@ -55,7 +55,7 @@ export default function GovukHeader(props: GovukHeaderProps) {
             <div class={containerClass()}>
                 <div class="govuk-header__logo">
                     <a
-                        href={local.homepageUrl ?? "//gov.uk"}
+                        href={props.homepageUrl ?? "//gov.uk"}
                         class="govuk-header__homepage-link"
                         innerHTML={linkHtml()}
                     />

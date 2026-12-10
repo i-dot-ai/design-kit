@@ -1,7 +1,7 @@
-/** @jsxImportSource solid-js */
+/** @jsxImportSource @solidjs/web */
 
-import { splitProps } from "solid-js";
-import type { JSX } from "solid-js";
+import { omit } from "solid-js";
+import type { JSX } from "@solidjs/web";
 
 type TableRowProps = JSX.IntrinsicElements['tr'] & {
     class?: string;
@@ -9,13 +9,13 @@ type TableRowProps = JSX.IntrinsicElements['tr'] & {
 };
 
 export default function TableRow(props: TableRowProps) {
-    const [local, rest] = splitProps(props, ["class", "children"]);
+    const rest = omit(props, "class", "children");
     const classes = () =>
-        ["govuk-table__row", local.class ?? ""].filter(Boolean).join(" ");
+        ["govuk-table__row", props.class ?? ""].filter(Boolean).join(" ");
 
     return (
         <tr class={classes()} {...rest}>
-            {local.children ?? ""}
+            {props.children ?? ""}
         </tr>
     );
 }

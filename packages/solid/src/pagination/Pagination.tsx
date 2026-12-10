@@ -1,7 +1,7 @@
-/** @jsxImportSource solid-js */
+/** @jsxImportSource @solidjs/web */
 
-import { splitProps } from "solid-js";
-import type { JSX } from "solid-js";
+import { omit } from "solid-js";
+import type { JSX } from "@solidjs/web";
 
 type PaginationProps = JSX.IntrinsicElements['nav'] & {
     block?: boolean;
@@ -10,19 +10,19 @@ type PaginationProps = JSX.IntrinsicElements['nav'] & {
 };
 
 export default function Pagination(props: PaginationProps) {
-    const [local, rest] = splitProps(props, ["block", "class", "children"]);
+    const rest = omit(props, "block", "class", "children");
     const classes = () =>
         [
             "govuk-pagination",
-            local.block ? "govuk-pagination--block" : "",
-            local.class ?? "",
+            props.block ? "govuk-pagination--block" : "",
+            props.class ?? "",
         ]
             .filter(Boolean)
             .join(" ");
 
     return (
         <nav class={classes()} aria-label="Pagination" {...rest}>
-            {local.children ?? ""}
+            {props.children ?? ""}
         </nav>
     );
 }

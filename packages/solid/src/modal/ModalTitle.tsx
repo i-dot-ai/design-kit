@@ -1,7 +1,7 @@
-/** @jsxImportSource solid-js */
+/** @jsxImportSource @solidjs/web */
 
-import { splitProps } from "solid-js";
-import type { JSX } from "solid-js";
+import { omit } from "solid-js";
+import type { JSX } from "@solidjs/web";
 
 type ModalTitleProps = JSX.IntrinsicElements["h2"] & {
     class?: string;
@@ -9,13 +9,13 @@ type ModalTitleProps = JSX.IntrinsicElements["h2"] & {
 };
 
 export default function ModalTitle(props: ModalTitleProps) {
-    const [local, rest] = splitProps(props, ["class", "children"]);
+    const rest = omit(props, "class", "children");
     const classes = () =>
-        ["govuk-heading-m", "iai-modal__title", local.class ?? ""].filter(Boolean).join(" ");
+        ["govuk-heading-m", "iai-modal__title", props.class ?? ""].filter(Boolean).join(" ");
 
     return (
         <h2 class={classes()} {...rest}>
-            {local.children}
+            {props.children}
         </h2>
     );
 }

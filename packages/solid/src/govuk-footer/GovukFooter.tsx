@@ -1,7 +1,7 @@
-/** @jsxImportSource solid-js */
+/** @jsxImportSource @solidjs/web */
 
 import { For, Show } from "solid-js";
-import type { JSX } from "solid-js";
+import type { JSX } from "@solidjs/web";
 
 function FooterCrown() {
     return (
@@ -14,7 +14,7 @@ function FooterCrown() {
             fill="currentcolor"
             class="govuk-footer__crown"
             // @ts-ignore-next-line: needed to match govuk html exactly
-            attr:focusable="false"
+            focusable="false"
         >
             <g>
                 <circle cx="20" cy="17.6" r="3.7" />
@@ -41,7 +41,7 @@ function FooterLicenceLogo() {
             height="17"
             width="41"
             // @ts-ignore-next-line: needed to match govuk html exactly
-            attr:focusable="false"
+            focusable="false"
         >
             <path
                 fill="currentColor"

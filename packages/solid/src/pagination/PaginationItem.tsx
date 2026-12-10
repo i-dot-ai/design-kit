@@ -1,7 +1,7 @@
-/** @jsxImportSource solid-js */
+/** @jsxImportSource @solidjs/web */
 
-import { splitProps, Show } from "solid-js";
-import type { JSX } from "solid-js";
+import { Show, omit } from "solid-js";
+import type { JSX } from "@solidjs/web";
 
 type PaginationItemProps = JSX.IntrinsicElements['a'] & {
     current?: boolean;
@@ -12,25 +12,25 @@ type PaginationItemProps = JSX.IntrinsicElements['a'] & {
 };
 
 export default function PaginationItem(props: PaginationItemProps) {
-    const [local, rest] = splitProps(props, ["current", "ellipsis", "ariaLabel", "class", "children"]);
+    const rest = omit(props, "current", "ellipsis", "ariaLabel", "class", "children");
 
     return (
         <Show
-            when={!local.ellipsis}
+            when={!props.ellipsis}
             fallback={
                 <li class="govuk-pagination__item govuk-pagination__item--ellipsis">
-                    {local.children ?? "⋯"}
+                    {props.children ?? "⋯"}
                 </li>
             }
         >
-            <li class={["govuk-pagination__item", local.current ? "govuk-pagination__item--current" : ""].filter(Boolean).join(" ")}>
+            <li class={["govuk-pagination__item", props.current ? "govuk-pagination__item--current" : ""].filter(Boolean).join(" ")}>
                 <a
-                    class={["govuk-link govuk-pagination__link", local.class ?? ""].filter(Boolean).join(" ")}
-                    aria-label={local.ariaLabel}
-                    aria-current={local.current ? "page" : undefined}
+                    class={["govuk-link govuk-pagination__link", props.class ?? ""].filter(Boolean).join(" ")}
+                    aria-label={props.ariaLabel}
+                    aria-current={props.current ? "page" : undefined}
                     {...rest}
                 >
-                    {local.children ?? ""}
+                    {props.children ?? ""}
                 </a>
             </li>
         </Show>

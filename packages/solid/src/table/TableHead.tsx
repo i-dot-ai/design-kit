@@ -1,7 +1,7 @@
-/** @jsxImportSource solid-js */
+/** @jsxImportSource @solidjs/web */
 
-import { splitProps } from "solid-js";
-import type { JSX } from "solid-js";
+import { omit } from "solid-js";
+import type { JSX } from "@solidjs/web";
 
 type TableHeadProps = JSX.IntrinsicElements['thead'] & {
     class?: string;
@@ -9,13 +9,13 @@ type TableHeadProps = JSX.IntrinsicElements['thead'] & {
 };
 
 export default function TableHead(props: TableHeadProps) {
-    const [local, rest] = splitProps(props, ["class", "children"]);
+    const rest = omit(props, "class", "children");
     const classes = () =>
-        ["govuk-table__head", local.class ?? ""].filter(Boolean).join(" ");
+        ["govuk-table__head", props.class ?? ""].filter(Boolean).join(" ");
 
     return (
         <thead class={classes()} {...rest}>
-            {local.children ?? ""}
+            {props.children ?? ""}
         </thead>
     );
 }

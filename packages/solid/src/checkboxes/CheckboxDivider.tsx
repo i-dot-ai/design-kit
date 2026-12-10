@@ -1,7 +1,6 @@
-/** @jsxImportSource solid-js */
+/** @jsxImportSource @solidjs/web */
 
-import { splitProps } from "solid-js";
-import type { JSX } from "solid-js";
+import type { JSX } from "@solidjs/web";
 
 type CheckboxDividerProps = {
     class?: string;
@@ -9,13 +8,12 @@ type CheckboxDividerProps = {
 };
 
 export default function CheckboxDivider(props: CheckboxDividerProps) {
-    const [local] = splitProps(props, ["class", "children"]);
     const classes = () =>
-        ["govuk-checkboxes__divider", local.class ?? ""].filter(Boolean).join(" ");
+        ["govuk-checkboxes__divider", props.class ?? ""].filter(Boolean).join(" ");
 
     return (
         <div class={classes()}>
-            {local.children ?? "or"}
+            {props.children ?? "or"}
         </div>
     );
 }

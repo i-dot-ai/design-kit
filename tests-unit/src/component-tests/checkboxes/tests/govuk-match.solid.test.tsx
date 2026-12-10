@@ -1,4 +1,4 @@
-/** @jsxImportSource solid-js */
+/** @jsxImportSource @solidjs/web */
 import { describe, it, expect } from "vitest";
 import { renderSolid } from "../../../render/solid.jsx";
 import { reduce } from "../../../matches-govuk-helpers/reduce.js";

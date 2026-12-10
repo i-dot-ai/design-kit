@@ -1,4 +1,4 @@
-/** @jsxImportSource solid-js */
+/** @jsxImportSource @solidjs/web */
 import { Footer } from "@i-dot-ai-npm/component-library-solid";
 
 const links = [

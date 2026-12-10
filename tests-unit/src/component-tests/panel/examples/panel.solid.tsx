@@ -1,6 +1,6 @@
-/** @jsxImportSource solid-js */
+/** @jsxImportSource @solidjs/web */
 
-import type { JSX } from "solid-js";
+import type { JSX } from "@solidjs/web";
 import { For, Show } from "solid-js";
 import { Panel, PanelTitle, PanelBody, PanelActions } from "@i-dot-ai-npm/component-library-solid";
 import type { PanelData, PanelAction } from "../match-govuk-mappings.js";

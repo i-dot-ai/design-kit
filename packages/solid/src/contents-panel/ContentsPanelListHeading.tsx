@@ -1,7 +1,7 @@
-/** @jsxImportSource solid-js */
+/** @jsxImportSource @solidjs/web */
 
-import { splitProps } from "solid-js";
-import type { JSX } from "solid-js";
+import { omit } from "solid-js";
+import type { JSX } from "@solidjs/web";
 
 type ContentsPanelListHeadingProps = JSX.IntrinsicElements['h3'] & {
     class?: string;
@@ -9,13 +9,13 @@ type ContentsPanelListHeadingProps = JSX.IntrinsicElements['h3'] & {
 };
 
 export default function ContentsPanelListHeading(props: ContentsPanelListHeadingProps) {
-    const [local, rest] = splitProps(props, ["class", "children"]);
+    const rest = omit(props, "class", "children");
     const classes = () =>
-        ["contents-panel__list-heading", local.class ?? ""].filter(Boolean).join(" ");
+        ["contents-panel__list-heading", props.class ?? ""].filter(Boolean).join(" ");
 
     return (
         <h3 class={classes()} {...rest}>
-            {local.children}
+            {props.children}
         </h3>
     );
 }

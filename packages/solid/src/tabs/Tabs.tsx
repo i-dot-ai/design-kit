@@ -1,7 +1,7 @@
-/** @jsxImportSource solid-js */
+/** @jsxImportSource @solidjs/web */
 
-import { splitProps, onMount } from "solid-js";
-import type { JSX } from "solid-js";
+import { onSettled, omit } from "solid-js";
+import type { JSX } from "@solidjs/web";
 
 type TabsProps = JSX.IntrinsicElements['div'] & {
     class?: string;
@@ -10,10 +10,10 @@ type TabsProps = JSX.IntrinsicElements['div'] & {
 
 export default function Tabs(props: TabsProps) {
     let el: HTMLDivElement | undefined;
-    const [local, rest] = splitProps(props, ["class", "children"]);
+    const rest = omit(props, "class", "children");
     const classes = () =>
-        ["govuk-tabs", local.class ?? ""].filter(Boolean).join(" ");
-    onMount(() => {
+        ["govuk-tabs", props.class ?? ""].filter(Boolean).join(" ");
+    onSettled(() => {
         if (!el) return;
         // Dynamic import keeps govuk-frontend out of SSR.
         void import("govuk-frontend").then(({ Tabs }) => {
@@ -25,7 +25,7 @@ export default function Tabs(props: TabsProps) {
 
     return (
         <div class={classes()} data-module="govuk-tabs" ref={el} {...rest}>
-            {local.children ?? ""}
+            {props.children ?? ""}
         </div>
     );
 }

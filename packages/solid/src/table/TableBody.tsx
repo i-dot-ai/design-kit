@@ -1,7 +1,7 @@
-/** @jsxImportSource solid-js */
+/** @jsxImportSource @solidjs/web */
 
-import { splitProps } from "solid-js";
-import type { JSX } from "solid-js";
+import { omit } from "solid-js";
+import type { JSX } from "@solidjs/web";
 
 type TableBodyProps = JSX.IntrinsicElements['tbody'] & {
     class?: string;
@@ -9,13 +9,13 @@ type TableBodyProps = JSX.IntrinsicElements['tbody'] & {
 };
 
 export default function TableBody(props: TableBodyProps) {
-    const [local, rest] = splitProps(props, ["class", "children"]);
+    const rest = omit(props, "class", "children");
     const classes = () =>
-        ["govuk-table__body", local.class ?? ""].filter(Boolean).join(" ");
+        ["govuk-table__body", props.class ?? ""].filter(Boolean).join(" ");
 
     return (
         <tbody class={classes()} {...rest}>
-            {local.children ?? ""}
+            {props.children ?? ""}
         </tbody>
     );
 }

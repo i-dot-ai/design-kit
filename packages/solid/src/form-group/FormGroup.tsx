@@ -1,7 +1,7 @@
-/** @jsxImportSource solid-js */
+/** @jsxImportSource @solidjs/web */
 
-import { splitProps } from "solid-js";
-import type { JSX } from "solid-js";
+import { omit } from "solid-js";
+import type { JSX } from "@solidjs/web";
 
 type FormGroupProps = JSX.IntrinsicElements['div'] & {
     inline?: boolean;
@@ -10,19 +10,19 @@ type FormGroupProps = JSX.IntrinsicElements['div'] & {
 };
 
 export default function FormGroup(props: FormGroupProps) {
-    const [local, rest] = splitProps(props, ["inline", "class", "children"]);
+    const rest = omit(props, "inline", "class", "children");
     const classes = () =>
         [
             "govuk-form-group",
-            local.inline ? "govuk-form-group--inline" : "",
-            local.class ?? "",
+            props.inline ? "govuk-form-group--inline" : "",
+            props.class ?? "",
         ]
             .filter(Boolean)
             .join(" ");
 
     return (
         <div class={classes()} {...rest}>
-            {local.children ?? ""}
+            {props.children ?? ""}
         </div>
     );
 }

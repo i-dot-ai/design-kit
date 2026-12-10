@@ -1,5 +1,5 @@
 import { defineConfig } from "vitest/config";
-import solid from "vite-plugin-solid";
+import solid from "@solidjs/vite-plugin";
 import { svelte } from "@sveltejs/vite-plugin-svelte";
 import { fileURLToPath } from "node:url";
 import { SuiteReporter } from "./suite-reporter.js";
@@ -12,7 +12,7 @@ const contentAlias = {
  * One project per framework, matched by filename convention:
  *
  *   *.react.test.tsx   -> react   (esbuild automatic JSX)
- *   *.solid.test.tsx   -> solid   (vite-plugin-solid babel transform)
+ *   *.solid.test.tsx   -> solid   (@solidjs/vite-plugin transform)
  *   *.svelte.test.ts   -> svelte  (vite-plugin-svelte)
  *
  * Each framework needs its own transform pipeline, so they can't share a
@@ -36,16 +36,16 @@ export default defineConfig({
             {
                 plugins: [solid({ ssr: true })],
                 // Align the base transformer's JSX with the `@jsxImportSource
-                // solid-js` pragma so it doesn't warn; vite-plugin-solid's babel
+                // @solidjs/web` pragma so it doesn't warn; @solidjs/vite-plugin's
                 // pass still does the real transform.
-                esbuild: { jsx: "automatic", jsxImportSource: "solid-js" },
+                esbuild: { jsx: "automatic", jsxImportSource: "@solidjs/web" },
                 resolve: { conditions: ["solid", "node"], alias: contentAlias },
-                ssr: { noExternal: [/solid-js/, /@i-dot-ai-npm/] },
+                ssr: { noExternal: [/solid-js/, /@solidjs/, /@i-dot-ai-npm/] },
                 test: {
                     name: "solid",
                     include: ["src/**/*.solid.test.tsx"],
                     environment: "node",
-                    server: { deps: { inline: [/solid-js/, /@i-dot-ai-npm/] } },
+                    server: { deps: { inline: [/solid-js/, /@solidjs/, /@i-dot-ai-npm/] } },
                 },
             },
             {

@@ -1,7 +1,7 @@
-/** @jsxImportSource solid-js */
+/** @jsxImportSource @solidjs/web */
 
-import { splitProps, Show } from "solid-js";
-import type { JSX } from "solid-js";
+import { Show, omit } from "solid-js";
+import type { JSX } from "@solidjs/web";
 
 type SummaryCardActionsProps = JSX.IntrinsicElements['div'] & JSX.IntrinsicElements['ul'] & {
     /** Render as a single-action wrapper (`<div>`) instead of a list (`<ul>`).
@@ -12,16 +12,16 @@ type SummaryCardActionsProps = JSX.IntrinsicElements['div'] & JSX.IntrinsicEleme
 };
 
 export default function SummaryCardActions(props: SummaryCardActionsProps) {
-    const [local, rest] = splitProps(props, ["single", "class", "children"]);
+    const rest = omit(props, "single", "class", "children");
     const classes = () =>
-        ["govuk-summary-card__actions", local.class ?? ""].filter(Boolean).join(" ");
+        ["govuk-summary-card__actions", props.class ?? ""].filter(Boolean).join(" ");
 
     return (
         <Show
-            when={local.single}
-            fallback={<ul class={classes()} {...rest}>{local.children ?? ""}</ul>}
+            when={props.single}
+            fallback={<ul class={classes()} {...rest}>{props.children ?? ""}</ul>}
         >
-            <div class={classes()} {...rest}>{local.children ?? ""}</div>
+            <div class={classes()} {...rest}>{props.children ?? ""}</div>
         </Show>
     );
 }

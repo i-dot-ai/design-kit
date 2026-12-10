@@ -1,7 +1,7 @@
-/** @jsxImportSource solid-js */
+/** @jsxImportSource @solidjs/web */
 
-import { splitProps } from "solid-js";
-import type { JSX } from "solid-js";
+import { omit } from "solid-js";
+import type { JSX } from "@solidjs/web";
 
 type RadiosProps = JSX.IntrinsicElements['div'] & {
     inline?: boolean;
@@ -11,20 +11,20 @@ type RadiosProps = JSX.IntrinsicElements['div'] & {
 };
 
 export default function Radios(props: RadiosProps) {
-    const [local, rest] = splitProps(props, ["inline", "small", "class", "children"]);
+    const rest = omit(props, "inline", "small", "class", "children");
     const classes = () =>
         [
             "govuk-radios",
-            local.inline ? "govuk-radios--inline" : "",
-            local.small ? "govuk-radios--small" : "",
-            local.class ?? "",
+            props.inline ? "govuk-radios--inline" : "",
+            props.small ? "govuk-radios--small" : "",
+            props.class ?? "",
         ]
             .filter(Boolean)
             .join(" ");
 
     return (
         <div class={classes()} data-module="govuk-radios" {...rest}>
-            {local.children ?? ""}
+            {props.children ?? ""}
         </div>
     );
 }

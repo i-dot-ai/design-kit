@@ -1,7 +1,7 @@
-/** @jsxImportSource solid-js */
+/** @jsxImportSource @solidjs/web */
 
-import { splitProps } from "solid-js";
-import type { JSX } from "solid-js";
+import { omit } from "solid-js";
+import type { JSX } from "@solidjs/web";
 
 type BreadcrumbsProps = JSX.IntrinsicElements['nav'] & {
     inverse?: boolean;
@@ -11,13 +11,13 @@ type BreadcrumbsProps = JSX.IntrinsicElements['nav'] & {
 };
 
 export default function Breadcrumbs(props: BreadcrumbsProps) {
-    const [local, rest] = splitProps(props, ["inverse", "collapseOnMobile", "class", "children"]);
+    const rest = omit(props, "inverse", "collapseOnMobile", "class", "children");
     const classes = () =>
         [
             "govuk-breadcrumbs",
-            local.inverse ? "govuk-breadcrumbs--inverse" : "",
-            local.collapseOnMobile ? "govuk-breadcrumbs--collapse-on-mobile" : "",
-            local.class ?? "",
+            props.inverse ? "govuk-breadcrumbs--inverse" : "",
+            props.collapseOnMobile ? "govuk-breadcrumbs--collapse-on-mobile" : "",
+            props.class ?? "",
         ]
             .filter(Boolean)
             .join(" ");
@@ -25,7 +25,7 @@ export default function Breadcrumbs(props: BreadcrumbsProps) {
     return (
         <nav class={classes()} aria-label="Breadcrumb" {...rest}>
             <ol class="govuk-breadcrumbs__list">
-                {local.children ?? ""}
+                {props.children ?? ""}
             </ol>
         </nav>
     );

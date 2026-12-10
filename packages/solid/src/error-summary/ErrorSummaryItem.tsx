@@ -1,7 +1,7 @@
-/** @jsxImportSource solid-js */
+/** @jsxImportSource @solidjs/web */
 
-import { splitProps, Show } from "solid-js";
-import type { JSX } from "solid-js";
+import { Show, omit } from "solid-js";
+import type { JSX } from "@solidjs/web";
 
 type ErrorSummaryItemProps = JSX.IntrinsicElements['a'] & {
     href?: string;
@@ -10,13 +10,13 @@ type ErrorSummaryItemProps = JSX.IntrinsicElements['a'] & {
 };
 
 export default function ErrorSummaryItem(props: ErrorSummaryItemProps) {
-    const [local, rest] = splitProps(props, ["href", "class", "children"]);
+    const rest = omit(props, "href", "class", "children");
 
     return (
         <li>
-            <Show when={local.href !== undefined} fallback={local.children ?? ""}>
-                <a href={local.href} class={local.class} {...rest}>
-                    {local.children ?? ""}
+            <Show when={props.href !== undefined} fallback={props.children ?? ""}>
+                <a href={props.href} class={props.class} {...rest}>
+                    {props.children ?? ""}
                 </a>
             </Show>
         </li>

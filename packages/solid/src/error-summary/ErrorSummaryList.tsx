@@ -1,7 +1,7 @@
-/** @jsxImportSource solid-js */
+/** @jsxImportSource @solidjs/web */
 
-import { splitProps } from "solid-js";
-import type { JSX } from "solid-js";
+import { omit } from "solid-js";
+import type { JSX } from "@solidjs/web";
 
 type ErrorSummaryListProps = JSX.IntrinsicElements['ul'] & {
     class?: string;
@@ -9,13 +9,13 @@ type ErrorSummaryListProps = JSX.IntrinsicElements['ul'] & {
 };
 
 export default function ErrorSummaryList(props: ErrorSummaryListProps) {
-    const [local, rest] = splitProps(props, ["class", "children"]);
+    const rest = omit(props, "class", "children");
     const classes = () =>
-        ["govuk-list govuk-error-summary__list", local.class ?? ""].filter(Boolean).join(" ");
+        ["govuk-list govuk-error-summary__list", props.class ?? ""].filter(Boolean).join(" ");
 
     return (
         <ul class={classes()} {...rest}>
-            {local.children ?? ""}
+            {props.children ?? ""}
         </ul>
     );
 }

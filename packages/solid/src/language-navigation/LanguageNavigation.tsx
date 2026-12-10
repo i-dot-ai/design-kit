@@ -1,7 +1,7 @@
-/** @jsxImportSource solid-js */
+/** @jsxImportSource @solidjs/web */
 
-import { splitProps } from "solid-js";
-import type { JSX } from "solid-js";
+import { omit } from "solid-js";
+import type { JSX } from "@solidjs/web";
 
 type LanguageNavigationProps = JSX.IntrinsicElements['nav'] & {
     ariaLabel?: string;
@@ -10,14 +10,14 @@ type LanguageNavigationProps = JSX.IntrinsicElements['nav'] & {
 };
 
 export default function LanguageNavigation(props: LanguageNavigationProps) {
-    const [local, rest] = splitProps(props, ["ariaLabel", "class", "children"]);
+    const rest = omit(props, "ariaLabel", "class", "children");
     const classes = () =>
-        ["govuk-language-navigation", local.class ?? ""].filter(Boolean).join(" ");
+        ["govuk-language-navigation", props.class ?? ""].filter(Boolean).join(" ");
 
     return (
-        <nav class={classes()} aria-label={local.ariaLabel ?? "Language"} {...rest}>
+        <nav class={classes()} aria-label={props.ariaLabel ?? "Language"} {...rest}>
             <ul class="govuk-language-navigation__list">
-                {local.children}
+                {props.children}
             </ul>
         </nav>
     );

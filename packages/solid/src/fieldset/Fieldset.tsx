@@ -1,7 +1,7 @@
-/** @jsxImportSource solid-js */
+/** @jsxImportSource @solidjs/web */
 
-import { splitProps } from "solid-js";
-import type { JSX } from "solid-js";
+import { omit } from "solid-js";
+import type { JSX } from "@solidjs/web";
 
 type FieldsetProps = JSX.IntrinsicElements['fieldset'] & {
     class?: string;
@@ -9,13 +9,13 @@ type FieldsetProps = JSX.IntrinsicElements['fieldset'] & {
 };
 
 export default function Fieldset(props: FieldsetProps) {
-    const [local, rest] = splitProps(props, ["class", "children"]);
+    const rest = omit(props, "class", "children");
     const classes = () =>
-        ["govuk-fieldset", local.class ?? ""].filter(Boolean).join(" ");
+        ["govuk-fieldset", props.class ?? ""].filter(Boolean).join(" ");
 
     return (
         <fieldset class={classes()} {...rest}>
-            {local.children ?? ""}
+            {props.children ?? ""}
         </fieldset>
     );
 }

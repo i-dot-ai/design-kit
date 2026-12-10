@@ -1,5 +1,5 @@
-/** @jsxImportSource solid-js */
-import type { JSX } from "solid-js";
+/** @jsxImportSource @solidjs/web */
+import type { JSX } from "@solidjs/web";
 import { PhaseBanner, PhaseBannerText, Tag } from "@i-dot-ai-npm/component-library-solid";
 import type { PhaseBannerData } from "../match-govuk-mappings.js";
 

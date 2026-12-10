@@ -1,6 +1,6 @@
 {
   "name": "@i-dot-ai-npm/component-library-solid",
-  "version": "0.0.17",
+  "version": "0.1.0",
   "description": "Solid.js components for i.AI GOV.UK.",
   "type": "module",
   "scripts": {
@@ -16,7 +16,8 @@
   "peerDependencies": {
     "@i-dot-ai-npm/component-library-frontend": ">=0.0.22",
     "govuk-frontend": ">=6",
-    "solid-js": ">=1.8"
+    "solid-js": "^2.0.0",
+    "@solidjs/web": "^2.0.0"
   },
   "repository": {
     "type": "git",
@@ -30,8 +31,9 @@
   "license": "MIT",
   "devDependencies": {
     "@i-dot-ai-npm/component-library-frontend": "workspace:*",
+    "@solidjs/web": "^2.0.5",
     "govuk-frontend": "^6.5.0",
-    "solid-js": "^1.9.15",
+    "solid-js": "^2.0.5",
     "typescript": "^5.9.3"
   }
 }

@@ -1,7 +1,7 @@
-/** @jsxImportSource solid-js */
+/** @jsxImportSource @solidjs/web */
 
-import { splitProps } from "solid-js";
-import type { JSX } from "solid-js";
+import { omit } from "solid-js";
+import type { JSX } from "@solidjs/web";
 
 type DetailsProps = JSX.IntrinsicElements['details'] & {
     class?: string;
@@ -9,13 +9,13 @@ type DetailsProps = JSX.IntrinsicElements['details'] & {
 };
 
 export default function Details(props: DetailsProps) {
-    const [local, rest] = splitProps(props, ["class", "children"]);
+    const rest = omit(props, "class", "children");
     const classes = () =>
-        ["govuk-details", local.class ?? ""].filter(Boolean).join(" ");
+        ["govuk-details", props.class ?? ""].filter(Boolean).join(" ");
 
     return (
         <details class={classes()} {...rest}>
-            {local.children ?? ""}
+            {props.children ?? ""}
         </details>
     );
 }

@@ -1,7 +1,7 @@
-/** @jsxImportSource solid-js */
+/** @jsxImportSource @solidjs/web */
 
-import { splitProps } from "solid-js";
-import type { JSX } from "solid-js";
+import { omit } from "solid-js";
+import type { JSX } from "@solidjs/web";
 
 type ListProps = JSX.IntrinsicElements['ol'] & JSX.IntrinsicElements['ul'] & {
     spaced?: boolean;
@@ -11,16 +11,16 @@ type ListProps = JSX.IntrinsicElements['ol'] & JSX.IntrinsicElements['ul'] & {
 };
 
 export default function List(props: ListProps) {
-    const [local, rest] = splitProps(props, ["spaced", "numbered", "class", "children"]);
+    const rest = omit(props, "spaced", "numbered", "class", "children");
 
     return (
-        local.numbered ? (
-            <ol class={["govuk-list govuk-list--number", local.spaced ? "govuk-list--spaced" : "", local.class ?? ""].filter(Boolean).join(" ")} {...rest}>
-                {local.children ?? ""}
+        props.numbered ? (
+            <ol class={["govuk-list govuk-list--number", props.spaced ? "govuk-list--spaced" : "", props.class ?? ""].filter(Boolean).join(" ")} {...rest}>
+                {props.children ?? ""}
             </ol>
         ) : (
-            <ul class={["govuk-list", local.spaced ? "govuk-list--spaced" : "", local.class ?? ""].filter(Boolean).join(" ")} {...rest}>
-                {local.children ?? ""}
+            <ul class={["govuk-list", props.spaced ? "govuk-list--spaced" : "", props.class ?? ""].filter(Boolean).join(" ")} {...rest}>
+                {props.children ?? ""}
             </ul>
         )
     );
