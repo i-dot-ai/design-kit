@@ -12,7 +12,9 @@ overrides:
   "seroval-plugins@1": "1.7.5"
   "@astrojs/markdown-satteri@0": "0.4.10"
   "domutils@3": "4.1.0"
-  "seroval@1": "1.8.6"
+  "parse5@7": "8.1.1"
+  "glob@14": "15.0.5"
+  "seroval@1": "1.8.9"
 
 allowBuilds:
   esbuild: true
